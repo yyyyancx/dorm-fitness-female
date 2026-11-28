@@ -580,6 +580,118 @@
       color: #C2410C;
     }
 
+    .ex-wrap {
+      border-bottom: 1px dashed var(--surface-2);
+      padding-bottom: 4px;
+    }
+
+    .ex-wrap:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ex-wrap .item-row {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .ex-mini-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 0 2px 6px 29px;
+      font-size: 12px;
+      color: var(--text-3);
+    }
+
+    .ex-wt-tag {
+      color: var(--accent-dark);
+      font-weight: 700;
+      background: var(--accent-bg);
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+
+    .ex-guide-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .ex-detail {
+      display: none;
+      margin: 0 0 8px 29px;
+      padding: 9px 10px;
+      background: var(--surface-2);
+      border-radius: 9px;
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .ex-detail.open { display: block; }
+    .ex-detail b { color: var(--text-1); }
+
+    .ex-wt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ex-wt-row label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-1);
+      white-space: nowrap;
+    }
+
+    .ex-wt-row input {
+      flex: 1;
+      height: 34px;
+      padding: 0 9px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .ex-wt-row input:focus { border-color: var(--accent); }
+
+    .prog-rule-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .prog-rule-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .prog-rule-item strong {
+      display: block;
+      color: var(--text-1);
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
     .note-toggle {
       margin-top: 6px;
       padding-top: 6px;
@@ -1207,6 +1319,7 @@
       <!-- VIEW 2: 周期与周计划 -->
       <section class="view" id="view-plan">
         <div class="section-card" id="plan-cycle-roadmap"></div>
+        <div class="section-card" id="plan-progression-card"></div>
         <div class="section-card" id="plan-fixed-card"></div>
         <div class="section-card" id="plan-week-card"></div>
       </section>
@@ -1388,17 +1501,50 @@
         kcal: 1900, protTarget: 134,
         macro: '蛋白 <strong>134g</strong> · 碳水 <strong>190g</strong> · 脂肪 <strong>58g</strong> · 铁 <strong>42mg</strong>',
         workout: {
-          title: '练一：下肢臀腿 + 核心塑形',
-          duration: '45 分钟',
+          title: '练一：下肢臀腿（含臀中肌）+ 核心塑形',
+          duration: '50 分钟',
           restSec: 60,
-          restLabel: '组间休息 45–60 秒',
-          goal: '调动全身最大肌群拉高基础代谢，收紧下腹与臀腿线条（不做极限大重量防腿部储水）',
+          restLabel: '组间休息 45–60 秒 · 首动作先热身 1 组',
+          goal: '全面覆盖臀大肌、臀中肌、大腿前后侧与深层核心（每组留 2–3 次余力 RIR 2–3，提臀收腹且防腿部过度酸痛储水）',
           items: [
-            { n: '坐姿腿举（倒蹬机）或 哑铃高脚杯深蹲', d: '4 组 × 12–15 次' },
-            { n: '哑铃 / 杠铃罗马尼亚硬拉', d: '4 组 × 12 次', sub: '重点感受臀部与大腿后侧拉伸' },
-            { n: '史密斯 / 器械臀推', d: '4 组 × 15 次' },
-            { n: '坐姿 / 俯卧腿弯举', d: '3 组 × 15 次' },
-            { n: '核心循环组（连续 3 轮）', d: '平板40秒 + 死虫20次' }
+            {
+              id: 'mon_press', n: '坐姿腿举（倒蹬机）或 哑铃高脚杯深蹲', d: '4 组 × 12–15 次',
+              wt: '倒蹬 30–40kg / 哑铃 8–12kg',
+              how: '先用 50% 重量热身 1 组×12 次；正式组双脚与肩同宽踩中上位置，下放 2 秒吸气（膝盖对准脚尖不内扣），发力 1 秒蹬起且膝盖微屈不锁死。',
+              prog: '4 组都能标准做到 15 次且不代偿 → 下次倒蹬 +5kg（或哑铃 +2kg），次数自然退回 12 次重新爬坡。'
+            },
+            {
+              id: 'mon_rdl', n: '哑铃 / 杠铃罗马尼亚硬拉', d: '4 组 × 10–12 次',
+              sub: '重点感受臀部与大腿后侧拉伸',
+              wt: '单手哑铃 6–8kg / 空杆 20kg',
+              how: '膝盖微屈并锁死角度，屁股往后推折叠髋部，哑铃贴紧大腿滑到小腿中段（2 秒下放），感到臀后侧强烈拉伸后夹臀站起，全程腰背平直不弓腰。',
+              prog: '4 组稳做 12 次且下背不酸 → 下次单手各 +2kg（或杠铃总重 +2.5–5kg），退回 10 次重新爬坡。'
+            },
+            {
+              id: 'mon_thrust', n: '史密斯 / 器械臀推', d: '4 组 × 12–15 次',
+              wt: '总重 20–30kg（单边 5–10kg）',
+              how: '上背肩胛骨下缘靠凳，下巴微收看前方不仰头；顶峰臀部夹紧停顿 1 秒，缓慢下放 2 秒控制不砸下去。',
+              prog: '4 组稳做 15 次且顶峰能停顿 1 秒 → 下次总重 +5kg，退回 12 次。'
+            },
+            {
+              id: 'mon_curl', n: '坐姿 / 俯卧腿弯举', d: '3 组 × 12–15 次',
+              wt: '插片 15–22.5kg',
+              how: '大腿紧贴靠垫不抬屁股，勾腿 1 秒顶峰停顿 0.5 秒，缓慢回放 2 秒，专注大腿后侧发力。',
+              prog: '3 组稳做 15 次 → 下次加 1 格插片（+2.5–5kg），退回 12 次。'
+            },
+            {
+              id: 'mon_abduct', n: '坐姿髋外展机（臀中肌 / 提臀线）', d: '3 组 × 15–20 次',
+              sub: '补齐臀外侧，改善臀部凹陷不粗腿',
+              wt: '插片 20–30kg',
+              how: '身体微微前倾约 15°、双手扶稳前方，用臀外侧发力向两侧打开，顶峰停顿 1 秒，慢收 2 秒控制不让配重片相撞。',
+              prog: '3 组稳做 20 次且顶峰停顿 1 秒 → 下次加 1 格插片（+2.5–5kg），退回 15 次。'
+            },
+            {
+              id: 'mon_core', n: '核心循环组（连续 3 轮）', d: '平板40秒 + 死虫20次',
+              wt: '自重',
+              how: '平板撑收腹夹臀不塌腰；死虫式全程下背死死贴地，呼气慢伸对侧手脚；两动作无缝衔接算 1 轮，轮间休 45 秒。',
+              prog: '轻松完成 3 轮不塌腰 → 下次平板 +5 秒（上限 60 秒）或死虫 +4 次。'
+            }
           ]
         },
         lunchKcal: 380, lunchProt: 30,
@@ -1495,18 +1641,63 @@
         kcal: 1900, protTarget: 132,
         macro: '蛋白 <strong>132g</strong> · 碳水 <strong>194g</strong> · 脂肪 <strong>54g</strong> · 铁 <strong>40mg</strong>',
         workout: {
-          title: '练三：上肢背肩手臂 + 收尾爬坡',
-          duration: '50 分钟',
+          title: '练三：上肢背胸肩臂（含后束）+ 核心 + 爬坡',
+          duration: '55 分钟',
           restSec: 45,
-          restLabel: '组间休息 45 秒',
-          goal: '削薄后背厚肉与手臂“拜拜肉”，改善圆肩驼背体态视觉显瘦',
+          restLabel: '组间休息 45 秒 · 首动作先热身 1 组',
+          goal: '全面削薄后背与手臂“拜拜肉”，补齐肩后束改善圆肩驼背，并完成本周第 2 次核心收腰训练',
           items: [
-            { n: '高位下拉（宽握练背）', d: '4 组 × 12–15 次' },
-            { n: '坐姿划船（收紧后背）', d: '4 组 × 12–15 次' },
-            { n: '坐姿哑铃推举（肩部线条）', d: '3 组 × 12–15 次' },
-            { n: '器械推胸 或 上斜哑铃卧推', d: '3 组 × 12–15 次' },
-            { n: '手臂超级组（3 组）', d: '绳索下压15次 + 侧平举15次' },
-            { n: '收尾爬坡有氧', d: '坡度 8% · 5.0 km/h × 15分钟' }
+            {
+              id: 'thu_pulldown', n: '高位下拉（宽握练背）', d: '4 组 × 12–15 次',
+              wt: '插片 20–25kg',
+              how: '先用 50% 重量热身 1 组×12 次；正式组握距略宽于肩，先沉肩再把手肘垂直往下拉至锁骨上方（想象肘往裤兜插），背肌夹紧停 0.5 秒，慢放 2 秒不耸肩。',
+              prog: '4 组稳做 15 次且小臂不先酸 → 下次加 1 格插片（+2.5–5kg），退回 12 次。'
+            },
+            {
+              id: 'thu_row', n: '坐姿划船（收紧后背）', d: '4 组 × 12–15 次',
+              wt: '插片 17.5–22.5kg',
+              how: '挺胸沉肩不前后晃动上半身，把把手拉向肚脐方向，肩胛骨向中间夹紧停顿 1 秒，慢放 2 秒还原。',
+              prog: '4 组稳做 15 次 → 下次加 1 格插片（+2.5–5kg），退回 12 次。'
+            },
+            {
+              id: 'thu_chest', n: '器械推胸 或 上斜哑铃卧推', d: '4 组 × 12–15 次',
+              sub: '升至 4 组，胸部保肌挺拔达标',
+              wt: '器械 15–20kg / 单手哑铃 4–6kg',
+              how: '沉肩收紧肩胛骨，手肘与躯干呈 45° 夹角（切忌 90° 外展伤肩），发力 1 秒推起呼气，慢放 2 秒吸气。',
+              prog: '4 组稳做 15 次 → 下次加 1 格插片或单手 +1–2kg，退回 12 次。'
+            },
+            {
+              id: 'thu_ohp', n: '坐姿哑铃推举（肩部线条）', d: '3 组 × 12–15 次',
+              wt: '单手哑铃 3–5kg',
+              how: '椅背调 80° 后背贴紧不挺腰，手肘微向前（与身体呈约 30° 夹角），推至头顶微屈不锁死，慢放 2 秒回耳旁。',
+              prog: '3 组稳做 15 次且斜方肌不代偿 → 下次单手 +1kg（若跳跃 2kg 则退回 10–12 次）。'
+            },
+            {
+              id: 'thu_facepull', n: '绳索面拉 Face Pull（肩后束 / 改善圆肩）', d: '3 组 × 12–15 次',
+              sub: '打开圆肩驼背，体态挺拔显瘦',
+              wt: '绳索 7.5–12.5kg',
+              how: '滑轮调至眉眼高度，双手握绳索尾端向额头/双耳两侧拉，终点时大拇指向后翻、肩胛骨夹紧停顿 1 秒，全程不耸肩不后仰。',
+              prog: '3 组稳做 15 次且肩后束酸胀明显 → 下次 +2.5kg 退回 12 次（宁轻勿用斜方肌借力）。'
+            },
+            {
+              id: 'thu_arms', n: '手臂超级组（3 组）', d: '绳索下压15次 + 侧平举15次',
+              sub: '8 组拉类已带到二头；如需加强二头可顺手加 10 次哑铃弯举',
+              wt: '下压 10–15kg / 侧平举 2–3kg',
+              how: '下压大臂紧贴肋骨不动，只动小臂压直夹紧后臂；立刻无缝接侧平举，沉肩微屈肘抬至与肩平齐（宁轻勿借力），两动作连做算 1 组。',
+              prog: '3 组稳做 15+15 次且不耸肩 → 下压 +2.5kg，侧平举 +1kg。'
+            },
+            {
+              id: 'thu_core', n: '核心强化组（本周第 2 次 · 连续 2 轮）', d: '平板40秒 + 死虫20次',
+              wt: '自重',
+              how: '与周一核心标准一致：平板收腹夹臀不塌腰，死虫下背死死贴地；轮间休 45 秒。',
+              prog: '轻松完成 2 轮 → 平板 +5 秒或升级至 3 轮。'
+            },
+            {
+              id: 'thu_cardio', n: '收尾爬坡有氧', d: '坡度 8% · 5.0 km/h × 15分钟',
+              wt: '坡度 8% · 5.0 km/h',
+              how: '全程不扶扶手大步快走，保持心率 125–140 bpm，帮助上肢充血后排酸燃脂。',
+              prog: '轻松不喘 → 下周坡度 +1%（上限 12%）或速度 +0.2 km/h。'
+            }
           ]
         },
         lunchKcal: 380, lunchProt: 30,
@@ -1674,6 +1865,7 @@
     let bfastStaple = getStore('gf_v1_bfast_staple', 'toast'); // 'toast' | 'oats'
     let lutealMode = getStore('gf_v1_luteal_mode', false);
     let checkedItems = getStore('gf_v1_checked_items', {});
+    let exerciseWeights = getStore('gf_v1_ex_weights', {});
     let dailyHabits = getStore('gf_v1_daily_habits', {});
     let dairyTs = getStore('gf_v1_dairy_ts', null);
     let waterLog = getStore('gf_v1_water', {});
@@ -1858,6 +2050,19 @@
       el.nextElementSibling.classList.toggle('open');
     }
 
+    function toggleExDetail(btn) {
+      const box = btn.closest('.ex-wrap').querySelector('.ex-detail');
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? '收起 ▴' : '怎么练 / 加重 ▾';
+    }
+
+    function saveExWeight(id, val) {
+      exerciseWeights[id] = val.trim();
+      setStore('gf_v1_ex_weights', exerciseWeights);
+      const tag = document.getElementById('wt-tag-' + id);
+      if (tag) tag.textContent = val.trim() ? `当前：${val.trim()}` : `参考：${tag.dataset.ref}`;
+    }
+
     function toggleDailyHabit(key) {
       const k = `${dateStr()}_${key}`;
       dailyHabits[k] = !dailyHabits[k];
@@ -1933,16 +2138,34 @@
           ` : ''}
           ${wo.items.map((it, idx) => {
             const ck = !!checkedItems[`${dateStr()}_gf_${gfDay}_wo_${idx}`];
+            const savedWt = it.id ? (exerciseWeights[it.id] || '') : '';
+            const safeVal = savedWt.replace(/"/g, '&quot;');
             return `
-              <div class="item-row ${ck ? 'checked' : ''}" onclick="toggleItem('wo', ${idx}, false)">
-                <div class="item-left">
-                  <div class="cb">${ck ? '✓' : ''}</div>
-                  <div>
-                    <div class="item-name">${it.n}</div>
-                    ${it.sub ? `<div class="item-sub">${it.sub}</div>` : ''}
+              <div class="ex-wrap">
+                <div class="item-row ${ck ? 'checked' : ''}" onclick="toggleItem('wo', ${idx}, false)">
+                  <div class="item-left">
+                    <div class="cb">${ck ? '✓' : ''}</div>
+                    <div>
+                      <div class="item-name">${it.n}</div>
+                      ${it.sub ? `<div class="item-sub">${it.sub}</div>` : ''}
+                    </div>
                   </div>
+                  <div class="item-dose ${d.mode === 'strength' ? 'wo' : ''}">${it.d}</div>
                 </div>
-                <div class="item-dose ${d.mode === 'strength' ? 'wo' : ''}">${it.d}</div>
+                ${it.how ? `
+                  <div class="ex-mini-bar">
+                    <span class="ex-wt-tag" id="wt-tag-${it.id}" data-ref="${it.wt}">${savedWt ? '当前：' + savedWt : '参考：' + it.wt}</span>
+                    <button class="ex-guide-btn" onclick="toggleExDetail(this)">怎么练 / 加重 ▾</button>
+                  </div>
+                  <div class="ex-detail">
+                    <div><b>每组怎么练：</b>${it.how}</div>
+                    <div style="margin-top:4px;"><b>双渐进加重：</b>${it.prog}</div>
+                    <div class="ex-wt-row">
+                      <label>记录当前重量</label>
+                      <input type="text" value="${safeVal}" placeholder="${it.wt}" oninput="saveExWeight('${it.id}', this.value)" />
+                    </div>
+                  </div>
+                ` : ''}
               </div>
             `;
           }).join('')}
@@ -2089,6 +2312,41 @@
           <div><b>力量节奏：</b>${cw.strengthCue}</div>
           <div style="margin-top:3px;"><b>有氧参数：</b>${cw.cardioCue}</div>
           <div style="margin-top:3px;"><b>周期节点：</b>${cw.milestone}</div>
+        </div>
+      `;
+
+      document.getElementById('plan-progression-card').innerHTML = `
+        <div class="sec-title"><span>每组怎么练 · 双渐进加重 · 怎么循环</span></div>
+        <div class="prog-rule-grid">
+          <div class="prog-rule-item">
+            <strong>① 每组怎么练（热身 + 2-0-1 节奏 + 选重标准）</strong>
+            • <b>热身 1 组</b>：每次力量第 1 个动作先用 <b>50% 正式重量做 12 次</b> 激活关节，不计入正式组。<br>
+            • <b>动作节奏</b>：下放离心 <b>2 秒</b>（吸气控制）→ 顶峰/底端停 <b>0.5–1 秒</b> → 发力推/拉 <b>1 秒</b>（呼气），不借力甩重量。<br>
+            • <b>选重标准（RIR 2–3）</b>：做到目标次数上限（如 15 次）时，感觉「还能咬牙多做 2–3 次、但动作快要变形」最合适——既燃脂塑形又不引发剧烈酸痛储水。<br>
+            • <b>组间休息</b>：下肢 <b>45–60 秒</b>，上肢 <b>45 秒</b>（直接在今日训练卡点倒计时）。
+          </div>
+          <div class="prog-rule-item">
+            <strong>② 什么是双渐进 & 怎么加重量（先加次数，再加重量）</strong>
+            • <b>第 1 步（固定重量加次数）</b>：比如目标区间 <code>12–15 次</code>，第 1 次练做到 <code>12 / 12 / 12 / 12</code>，下周同重量努力做到 <code>14 / 13 / 13 / 12</code>。<br>
+            • <b>第 2 步（全组达上限再加重）</b>：当你<b>所有正式组都能标准做到上限（15 / 15 / 15 / 15）</b>且动作不借力，下次才加重量。<br>
+            • <b>第 3 步（每次加多少）</b>：下肢复合动作（倒蹬/臀推）每次 <b>+2.5–5kg</b>；上肢插片器械 <b>+1 格（2.5–5kg）</b>；哑铃单手 <b>+1–2kg</b>。加重后次数自然退回 <code>12 次</code>，开始新一轮爬坡。<br>
+            • <b>有氧双渐进</b>：爬坡先加<b>坡度（8% → 10% → 12%）</b>，再微加速度（<b>4.8 → 5.5 km/h</b>），全程心率锁在 <code>125–140 bpm</code>。
+          </div>
+          <div class="prog-rule-item">
+            <strong>③ 怎么跨月循环（4 周一轮 + 生理期自动减载）</strong>
+            • <b>第 1–3 周</b>：每周按「一力量 / 二休 / 三爬坡 / 四力量 / 五休 / 六排酸有氧 / 日称重」正常双渐进。<br>
+            • <b>第 4 周（巩固周）</b>：不盲目冲新重量，巩固第 3 周重量与发力感，第 30 天停铁片转酱牛肉食补。<br>
+            • <b>遇经前一周 / 生理期前 2 天</b>：开启「经前储水保护」，力量自动切为<b>减载（降重 15%–20% 或少做 1 组）</b>，经期结束后无缝接回原重量。<br>
+            • <b>开启下一轮 4 周</b>：保留「今日联动」里记录的当前重量继续双渐进；每当空腹体重稳定下降 <b>2–3 kg</b>，若平台卡顿超过 2 周，可将日均热量微调 <b>-50 kcal</b>（仍在掉秤则无需降热量）。
+          </div>
+          <div class="prog-rule-item">
+            <strong>④ 全身肌群周训练量覆盖（减脂保肌全达标 · 无短板）</strong>
+            • <b>臀大肌 12 组 + 臀中肌 3 组</b>（倒蹬/硬拉/臀推 + 髋外展机）<br>
+            • <b>大腿后侧 7 组 + 前侧 4 组</b>（紧致腿型且控量防腿肿压秤）<br>
+            • <b>背部 8 组 + 胸部 4 组</b>（垂直拉/水平拉/推胸全覆盖）<br>
+            • <b>肩前中后三束全覆盖</b>（推举 3 + 侧平举 3 + 绳索面拉 3 组开圆肩）<br>
+            • <b>手臂 + 核心每周 2 练</b>（下压 3 组 + 8 组拉类带二头；周一 3 轮 + 周四 2 轮核心收腰）
+          </div>
         </div>
       `;
 
@@ -2325,6 +2583,7 @@
         stockQty,
         logs,
         checkedItems,
+        exerciseWeights,
         dailyHabits,
         waterLog
       });
@@ -2363,6 +2622,7 @@
           setStore('gf_v1_logs', logs);
         }
         if (data.checkedItems) { checkedItems = data.checkedItems; setStore('gf_v1_checked_items', checkedItems); }
+        if (data.exerciseWeights) { exerciseWeights = data.exerciseWeights; setStore('gf_v1_ex_weights', exerciseWeights); }
         if (data.dailyHabits) { dailyHabits = data.dailyHabits; setStore('gf_v1_daily_habits', dailyHabits); }
         if (data.waterLog) { waterLog = data.waterLog; setStore('gf_v1_water', waterLog); }
         renderToday();

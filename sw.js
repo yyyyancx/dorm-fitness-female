@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dorm-fitness-gf-ios-v3';
+const CACHE_NAME = 'dorm-fitness-gf-ios-v5';
 const ASSETS = [
   './',
   './index.html',
