@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dorm-fitness-gf-ios-v2';
+const CACHE_NAME = 'dorm-fitness-gf-ios-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,19 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  const isNav = event.request.mode === 'navigate' || event.request.url.endsWith('index.html');
+  if (isNav) {
+    event.respondWith(
+      fetch(event.request)
+        .then(res => {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request))
   );

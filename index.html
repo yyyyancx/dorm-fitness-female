@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="饮食工具箱" />
   <meta name="format-detection" content="telephone=no" />
-  <title>宿舍健身饮食工具箱 · 女生版</title>
+  <title>女生一周四练减脂与饮食联动工具箱</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
@@ -25,12 +25,21 @@
       --accent-dark: #0F766E;
       --accent-bg: #F0FDFA;
       --accent-border: #99F6E4;
+      --strength: #EA580C;
+      --strength-bg: #FFF7ED;
+      --strength-border: #FDBA74;
+      --cardio: #0284C7;
+      --cardio-bg: #F0F9FF;
+      --cardio-border: #BAE6FD;
       --warn: #D97706;
       --warn-bg: #FFFBEB;
       --warn-border: #FDE68A;
       --ok: #16A34A;
       --ok-bg: #F0FDF4;
       --ok-border: #BBF7D0;
+      --purple: #7C3AED;
+      --purple-bg: #F5F3FF;
+      --purple-border: #DDD6FE;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -54,7 +63,7 @@
       overscroll-behavior-y: none;
     }
 
-    button, .item-row, .stock-left, .im-cell, .note-toggle {
+    button, .item-row, .stock-left, .im-cell, .note-toggle, .quick-pill {
       touch-action: manipulation;
     }
 
@@ -83,7 +92,7 @@
     }
 
     .brand {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--text-1);
       letter-spacing: -0.2px;
@@ -101,15 +110,22 @@
       display: inline-block;
     }
 
-    .profile-badge {
+    .top-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cycle-pill {
       background: var(--accent-bg);
       border: 1px solid var(--accent-border);
       color: var(--accent-dark);
       padding: 4px 10px;
       border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     /* Main Container */
@@ -159,11 +175,12 @@
     .day-btn .d-sub {
       font-size: 10px;
       font-weight: 700;
-      padding: 0 5px;
+      padding: 0 4px;
       border-radius: 4px;
     }
 
-    .d-sub.train { background: #FFEDD5; color: #C2410C; }
+    .d-sub.strength { background: #FFEDD5; color: #C2410C; }
+    .d-sub.cardio { background: #E0F2FE; color: #0369A1; }
     .d-sub.rest { background: #CCFBF1; color: #0F766E; }
 
     .day-btn.active {
@@ -173,6 +190,56 @@
 
     .day-btn.active .d-lbl {
       color: var(--accent-dark);
+    }
+
+    /* Banners */
+    .banner-strip {
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.8px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .banner-strip.safe {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: #166534;
+    }
+
+    .banner-strip.wait {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #92400E;
+    }
+
+    .banner-strip.luteal {
+      background: var(--purple-bg);
+      border: 1px solid var(--purple-border);
+      color: #5B21B6;
+    }
+
+    .banner-strip.weigh {
+      background: var(--cardio-bg);
+      border: 1px solid var(--cardio-border);
+      color: #075985;
+    }
+
+    .strip-btn {
+      border: 1px solid currentColor;
+      background: rgba(255,255,255,0.8);
+      color: inherit;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Macro Bar */
@@ -193,7 +260,7 @@
 
     .macro-title {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent-dark);
     }
 
@@ -204,14 +271,14 @@
     }
 
     .macro-kcal {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--text-1);
       font-variant-numeric: tabular-nums;
     }
 
     .macro-kcal small {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-3);
     }
@@ -227,12 +294,32 @@
       cursor: pointer;
     }
 
+    .progress-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .prog-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .prog-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-3);
+    }
+
     .track {
       height: 6px;
       background: var(--surface-2);
       border-radius: 99px;
       overflow: hidden;
-      margin-bottom: 8px;
     }
 
     .fill {
@@ -242,10 +329,14 @@
       transition: width 0.25s ease;
     }
 
+    .fill.prot { background: #EA580C; }
+
     .macro-line {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 12px;
       color: var(--text-2);
       font-weight: 600;
     }
@@ -255,41 +346,68 @@
       font-weight: 800;
     }
 
-    /* Iron Window Strip */
-    .iron-strip {
-      border-radius: 12px;
-      padding: 9px 12px;
+    /* Workout Card */
+    .workout-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .workout-card.type-strength { border-left: 4px solid var(--strength); }
+    .workout-card.type-cardio { border-left: 4px solid var(--cardio); }
+    .workout-card.type-rest { border-left: 4px solid var(--accent); }
+    .workout-card.completed { background: #FAFCFA; border-color: #BBF7D0; }
+
+    .wo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .wo-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+
+    .wo-chip.strength { background: var(--strength-bg); color: var(--strength); }
+    .wo-chip.cardio { background: var(--cardio-bg); color: var(--cardio); }
+    .wo-chip.rest { background: var(--accent-bg); color: var(--accent-dark); }
+
+    .rest-timer-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
+      background: var(--strength-bg);
+      border: 1px solid var(--strength-border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
       font-weight: 700;
+      color: #9A3412;
     }
 
-    .iron-strip.safe {
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      color: #166534;
+    .rt-btns {
+      display: flex;
+      gap: 5px;
     }
 
-    .iron-strip.wait {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: #92400E;
-    }
-
-    .iron-strip-btn {
-      border: 1px solid currentColor;
-      background: rgba(255,255,255,0.75);
-      color: inherit;
-      padding: 4px 8px;
-      border-radius: 7px;
+    .rt-btn {
+      border: 1px solid #FDBA74;
+      background: #FFFFFF;
+      color: #C2410C;
+      padding: 3px 8px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     /* Meal Card */
@@ -347,10 +465,39 @@
       flex-shrink: 0;
     }
 
-    .meal-card.completed .meal-all-btn {
+    .meal-card.completed .meal-all-btn,
+    .workout-card.completed .meal-all-btn {
       background: var(--ok);
       border-color: var(--ok);
       color: #FFFFFF;
+    }
+
+    /* Breakfast Staple Switch */
+    .staple-switch {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .staple-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+
+    .staple-btn.active {
+      background: #FFFFFF;
+      color: var(--accent-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     /* Checkable Rows */
@@ -396,9 +543,15 @@
     }
 
     .item-name {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text-1);
+    }
+
+    .item-sub {
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-top: 1px;
     }
 
     .item-row.checked .item-name {
@@ -407,7 +560,7 @@
     }
 
     .item-dose {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-2);
       background: var(--surface-2);
@@ -420,6 +573,11 @@
     .item-dose.supp {
       background: #FEF3C7;
       color: #92400E;
+    }
+
+    .item-dose.wo {
+      background: var(--strength-bg);
+      color: #C2410C;
     }
 
     .note-toggle {
@@ -447,12 +605,18 @@
 
     .note-body.open { display: block; }
 
-    /* Water Card */
-    .water-card {
+    /* Daily Fat-Loss Trio Card */
+    .trio-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 11px 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .water-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -486,6 +650,33 @@
       cursor: pointer;
     }
 
+    .trio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quick-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .quick-pill.done {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #166534;
+    }
+
     /* Section Card & Plan View */
     .section-card {
       background: var(--surface);
@@ -504,6 +695,48 @@
       justify-content: space-between;
       gap: 8px;
     }
+
+    /* 4-Week Cycle Grid */
+    .cycle-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .cycle-tab {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 7px 4px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cycle-tab strong { font-size: 13px; color: var(--text-1); }
+    .cycle-tab span { font-size: 10.5px; color: var(--text-3); font-weight: 600; }
+
+    .cycle-tab.active {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+    }
+
+    .cycle-tab.active strong,
+    .cycle-tab.active span { color: var(--accent-dark); }
+
+    .cycle-detail {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .cycle-detail b { color: var(--text-1); }
 
     .week-day-block {
       padding: 10px 0;
@@ -532,14 +765,15 @@
       border-radius: 6px;
     }
 
-    .wd-badge.train { background: #FFEDD5; color: #C2410C; }
+    .wd-badge.strength { background: #FFEDD5; color: #C2410C; }
+    .wd-badge.cardio { background: #E0F2FE; color: #0369A1; }
     .wd-badge.rest { background: #CCFBF1; color: #0F766E; }
 
     .wd-grid {
       display: grid;
       grid-template-columns: 44px 1fr;
       gap: 4px 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-2);
     }
 
@@ -630,7 +864,7 @@
     }
 
     .s-name {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-1);
     }
@@ -699,6 +933,45 @@
       border-color: #EA580C;
       color: #FFFFFF;
     }
+
+    .toggle-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--purple-bg);
+      border: 1px solid var(--purple-border);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .sw-pill {
+      width: 44px;
+      height: 26px;
+      border-radius: 99px;
+      background: #CBD5E1;
+      position: relative;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .sw-pill::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 99px;
+      background: #FFFFFF;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .sw-pill.on { background: var(--purple); }
+    .sw-pill.on::after { transform: translateX(18px); }
 
     .swap-card {
       background: var(--surface-2);
@@ -771,10 +1044,6 @@
       font-size: 13px;
       color: var(--accent-dark);
       line-height: 1.55;
-    }
-
-    .ios-tip-card strong {
-      font-weight: 800;
     }
 
     /* Bottom Navigation */
@@ -862,57 +1131,91 @@
   <div class="app">
     <!-- Sticky Topbar -->
     <header class="topbar">
-      <div class="brand"><span class="brand-dot"></span>饮食工具箱</div>
-      <div class="profile-badge">女生专属 · 172cm / 70kg</div>
+      <div class="brand"><span class="brand-dot"></span>减脂联动工具箱</div>
+      <div class="top-badges">
+        <button class="cycle-pill" id="top-cycle-pill" onclick="switchView('plan')">第 1 周 · 适应启动</button>
+      </div>
     </header>
 
     <main class="container">
-      <!-- VIEW 1: 今日打卡 -->
+      <!-- VIEW 1: 今日联动 -->
       <section class="view active" id="view-today">
         <div class="strip-card">
           <div class="day-row" id="day-strip"></div>
         </div>
 
+        <div class="banner-strip luteal" id="luteal-banner" style="display:none;">
+          <span>🛡️ 经前储水保护中：黄体期自然储水 1–1.5 kg 属正常现象，本周暂停上秤、力量可降重 15%</span>
+          <button class="strip-btn" onclick="switchView('tracker')">设置</button>
+        </div>
+
+        <div class="banner-strip weigh" id="sunday-weigh-banner" style="display:none;">
+          <span>⚖️ 周日早晨空腹称重日：排便后称重 + 量肚脐腰围（周六消肿后水分最低点）</span>
+          <button class="strip-btn" onclick="switchView('tracker')">去记录</button>
+        </div>
+
         <div class="macro-bar">
           <div class="macro-top">
-            <span class="macro-title" id="today-label">周一 · 练·上肢</span>
+            <span class="macro-title" id="today-label">周一 · 力量日（臀腿+核心）</span>
             <div class="macro-right">
-              <span class="macro-kcal"><span id="kcal-done">0</span> <small>/ <span id="kcal-target">1940</span> kcal</small></span>
+              <span class="macro-kcal"><span id="kcal-done">0</span> <small>/ <span id="kcal-target">1900</span> kcal</small></span>
               <button class="reset-link" onclick="resetTodayChecks()">重置</button>
             </div>
           </div>
-          <div class="track"><div class="fill" id="kcal-fill" style="width:0%"></div></div>
+          <div class="progress-pair">
+            <div class="prog-box">
+              <div class="prog-lbl"><span>今日热量进度</span><span id="kcal-pct">0%</span></div>
+              <div class="track"><div class="fill" id="kcal-fill" style="width:0%"></div></div>
+            </div>
+            <div class="prog-box">
+              <div class="prog-lbl"><span>今日蛋白进度</span><span id="prot-txt">0 / 130g</span></div>
+              <div class="track"><div class="fill prot" id="prot-fill" style="width:0%"></div></div>
+            </div>
+          </div>
           <div class="macro-line" id="macro-line"></div>
         </div>
 
-        <div class="iron-strip safe" id="iron-strip">
+        <div class="banner-strip safe" id="iron-strip">
           <span id="iron-strip-msg">✅ 可安心服铁：午饭后吞琥珀酸亚铁 1 片 + 维 C 1 片</span>
-          <button class="iron-strip-btn" id="iron-strip-btn" onclick="handleIronStripAction()">刚吃奶/蛋</button>
+          <button class="strip-btn" id="iron-strip-btn" onclick="handleIronStripAction()">刚吃奶/蛋</button>
         </div>
 
+        <!-- 今日训练打卡 -->
+        <div id="workout-container"></div>
+
+        <!-- 今日饮食打卡 -->
         <div id="meals-container" style="display:flex; flex-direction:column; gap:10px;"></div>
 
-        <div class="water-card">
-          <div class="water-info">今日饮水：<span id="water-val">0</span> / 2500 ml</div>
-          <div class="water-btns">
-            <button class="w-btn" onclick="addWater(250)">+250ml</button>
-            <button class="w-btn" onclick="addWater(500)">+500ml</button>
-            <button class="w-btn" style="background:#F8FAFC; border-color:#E2E8F0; color:#64748B;" onclick="resetWater()">清零</button>
+        <!-- 每日掉秤三件套 -->
+        <div class="trio-card">
+          <div style="font-size:13.5px; font-weight:800; color:var(--text-1);">每日掉秤三件套快记（防钠水潴留）</div>
+          <div class="water-row">
+            <div class="water-info">温水饮用：<span id="water-val">0</span> / 2000 ml</div>
+            <div class="water-btns">
+              <button class="w-btn" onclick="addWater(250)">+250ml</button>
+              <button class="w-btn" onclick="addWater(500)">+500ml</button>
+              <button class="w-btn" style="background:#F8FAFC; border-color:#E2E8F0; color:#64748B;" onclick="resetWater()">清零</button>
+            </div>
+          </div>
+          <div class="trio-grid">
+            <button class="quick-pill" id="pill-steps" onclick="toggleDailyHabit('steps')">👟 今日步行满 8000 步</button>
+            <button class="quick-pill" id="pill-sodium" onclick="toggleDailyHabit('sodium')">🧂 调料包仅放 1/3–1/2</button>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 2: 周计划总览 -->
+      <!-- VIEW 2: 周期与周计划 -->
       <section class="view" id="view-plan">
+        <div class="section-card" id="plan-cycle-roadmap"></div>
         <div class="section-card" id="plan-fixed-card"></div>
-        <div class="section-card" id="plan-cycle-card"></div>
+        <div class="section-card" id="plan-week-card"></div>
       </section>
 
       <!-- VIEW 3: 库存采购 -->
       <section class="view" id="view-stock">
         <div class="section-card" style="padding:11px 12px;">
           <div class="filter-scroll" style="margin-bottom:10px;">
-            <button class="f-chip active" id="cat-all" onclick="setStockCat('all')">全部物资 (15)</button>
+            <button class="f-chip active" id="cat-all" onclick="setStockCat('all')">全部物资 (17)</button>
             <button class="f-chip" id="cat-unbought" onclick="setStockCat('unbought')">未买齐</button>
             <button class="f-chip" id="cat-protein" onclick="setStockCat('protein')">肉蛋奶</button>
             <button class="f-chip" id="cat-carb" onclick="setStockCat('carb')">主食果蔬</button>
@@ -934,9 +1237,35 @@
             <span style="font-size:12.5px; color:#EA580C;" id="iron-progress-txt">0 / 30 天</span>
           </div>
           <div style="font-size:12.5px; color:var(--text-2);">
-            每天午饭后 1 片（含铁~35mg）+ 维 C 1 片，避开牛奶和鸡蛋 ≥2 小时。吃满 30 天（1 盒）即可停药改回每周 4 袋酱牛肉食补。
+            每天午饭后 1 片（100mg，含元素铁 ~35mg）+ 维 C 1 片（100mg），避开牛奶、鸡蛋、燕麦 ≥2 小时。吃满 30 天（1 盒）停药改回每周 4 袋酱牛肉食补；日常 2 奶 4 蛋 + 维 D3 钙已足，严禁额外吃钙片。
           </div>
           <div class="iron-matrix" id="iron-matrix"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="sec-title"><span>周日称重 & 16 天双维度复测本</span></div>
+
+          <div class="toggle-switch-row" onclick="toggleLutealMode()">
+            <div>
+              <div style="font-size:13.5px; font-weight:800; color:#5B21B6;">🛡️ 经前一周（黄体期）储水保护模式</div>
+              <div style="font-size:12px; color:#6D28D9;">开启后隐藏体重波动焦虑，暂停上秤，专心稳情绪与睡眠</div>
+            </div>
+            <div class="sw-pill" id="luteal-sw"></div>
+          </div>
+
+          <div id="weigh-box">
+            <div style="font-size:12.5px; color:var(--text-2);">仅在每周日早起空腹、排便后测量（172cm · 初始 70.0kg），每 16 天对比一次趋势：</div>
+            <div class="log-inputs" style="margin-top:8px;">
+              <div class="field"><label>第 1 天体重 (kg)</label><input type="number" inputmode="decimal" step="0.1" id="gf-w1" oninput="saveBodyLogs()" /></div>
+              <div class="field"><label>第 16 天体重 (kg)</label><input type="number" inputmode="decimal" step="0.1" id="gf-w2" placeholder="待录入" oninput="saveBodyLogs()" /></div>
+              <div class="field"><label>第 1 天腰围 (cm)</label><input type="number" inputmode="decimal" step="0.5" id="gf-c1" placeholder="肚脐水平" oninput="saveBodyLogs()" /></div>
+              <div class="field"><label>第 16 天腰围 (cm)</label><input type="number" inputmode="decimal" step="0.5" id="gf-c2" placeholder="待录入" oninput="saveBodyLogs()" /></div>
+            </div>
+            <div class="result-strip" id="gf-res">录入第 16 天数据后自动计算变化</div>
+          </div>
+          <div id="weigh-protected-msg" style="display:none; padding:12px; border-radius:10px; background:var(--purple-bg); color:#5B21B6; font-size:13px; font-weight:700; text-align:center;">
+            🛡️ 经前储水保护已开启：黄体期体内自然储水 1–1.5 kg，本周请安心暂停上秤，等生理期结束后的周日早晨再记录。
+          </div>
         </div>
 
         <div class="section-card">
@@ -947,19 +1276,6 @@
             <button class="f-chip" id="sw-iron" onclick="setSwapCat('iron')">补铁食堂替代</button>
           </div>
           <div id="swap-cards"></div>
-        </div>
-
-        <div class="section-card">
-          <div class="sec-title"><span>16 天空腹复测对比本</span></div>
-          <div style="font-size:12.5px; color:var(--text-2);">固定早上起床空腹、排便后测量，排除短期饮水波动（172cm · 初始 70.0kg）：</div>
-
-          <div class="log-inputs" style="margin-top:10px;">
-            <div class="field"><label>第 1 天体重 (kg)</label><input type="number" inputmode="decimal" step="0.1" id="gf-w1" oninput="saveBodyLogs()" /></div>
-            <div class="field"><label>第 16 天体重 (kg)</label><input type="number" inputmode="decimal" step="0.1" id="gf-w2" placeholder="待录入" oninput="saveBodyLogs()" /></div>
-            <div class="field"><label>第 1 天腰围 (cm)</label><input type="number" inputmode="decimal" step="0.5" id="gf-c1" placeholder="肚脐水平" oninput="saveBodyLogs()" /></div>
-            <div class="field"><label>第 16 天腰围 (cm)</label><input type="number" inputmode="decimal" step="0.5" id="gf-c2" placeholder="待录入" oninput="saveBodyLogs()" /></div>
-          </div>
-          <div class="result-strip" id="gf-res">录入第 16 天数据后自动计算变化</div>
         </div>
 
         <div class="section-card">
@@ -974,8 +1290,8 @@
         </div>
 
         <div class="ios-tip-card" id="ios-install-tip">
-          <strong>📱 安装到 iPhone 桌面（全屏离线像 App 一样使用）：</strong><br>
-          在 Safari 浏览器打开本页 → 点击底部 <strong>分享按钮 (↑)</strong> → 向上滑点击 <strong>「添加到主屏幕」</strong> → 点右上角「添加」即可。
+          <strong>📱 安装到 iPhone 桌面（全屏离线使用）：</strong><br>
+          在 Safari 打开本页 → 点击底部 <strong>分享按钮 (↑)</strong> → 下滑点 <strong>「添加到主屏幕」</strong> → 点右上角「添加」即可。
         </div>
       </section>
     </main>
@@ -984,11 +1300,11 @@
     <nav class="bottom-nav">
       <button class="nav-item active" id="nav-today" onclick="switchView('today')">
         <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>今日打卡</span>
+        <span>今日联动</span>
       </button>
       <button class="nav-item" id="nav-plan" onclick="switchView('plan')">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>周计划</span>
+        <span>周期计划</span>
       </button>
       <button class="nav-item" id="nav-stock" onclick="switchView('stock')">
         <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -1025,108 +1341,220 @@
       try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
     }
 
+    // 4-Week Progressive Macro-Cycle (28-day cycle + 30-day iron + 16-day check-in)
+    const CYCLE_WEEKS = [
+      {
+        week: 1,
+        short: '第 1 周',
+        tag: '适应启动',
+        title: '第 1 周 · 适应启动与习惯建立期',
+        strengthCue: '找准发力感，每组留 2–3 次余力（不做力竭），避免腿部过度酸痛储水',
+        cardioCue: '爬坡坡度 8%–9%，速度 4.8–5.0 km/h，心率稳在 125–135 bpm',
+        milestone: '建立「周一/四力量 + 周三/六爬坡 + 2h 避奶蛋补铁」固定节律；周日早晨记初始参考值'
+      },
+      {
+        week: 2,
+        short: '第 2 周',
+        tag: '稳定燃脂',
+        title: '第 2 周 · 稳定燃脂与微渐进期',
+        strengthCue: '动作标准后力量重量微增 5%–10%（或每组多做 1–2 次），组间严格卡 45–60 秒',
+        cardioCue: '爬坡坡度提升至 9%–10%，速度 5.0–5.2 km/h，心率 130–140 bpm',
+        milestone: '饮食日均稳守 ~1745 kcal（约 500 kcal 干净缺口），周日早晨第 2 次空腹称重对比'
+      },
+      {
+        week: 3,
+        short: '第 3 周',
+        tag: '强化突破',
+        title: '第 3 周 · 强化突破期（含第 16 天复测）',
+        strengthCue: '保持上肢 45 秒、下肢 45–60 秒紧凑组休，核心循环 3 轮不停顿；若遇经前一周可降重 15%',
+        cardioCue: '爬坡坡度 10%–12%，速度 5.0–5.5 km/h（全程不扶扶手）',
+        milestone: '第 16 天（本周二早晨）完成首次「体重 + 肚脐腰围」双维度复测；经前一周请开启储水保护'
+      },
+      {
+        week: 4,
+        short: '第 4 周',
+        tag: '巩固收官',
+        title: '第 4 周 · 巩固排酸与 30 天补铁收官期',
+        strengthCue: '维持第 3 周重量，注重动作控制与离心发力；周末有氧排酸消肿收尾',
+        cardioCue: '爬坡坡度 9%–11%，速度 5.0–5.3 km/h，轻松出汗不透支',
+        milestone: '第 30 天完成 1 盒琥珀酸亚铁疗程并停药转每周 4 袋酱牛肉食补；复盘后无缝进入下一轮 4 周循环'
+      }
+    ];
+
+    // 7-Day Training + Diet Linkage Schedule (No Sweet Potato, No Seaweed)
     const GF_SCHEDULE = [
       {
-        short: '一', name: '周一', type: 'train', tag: '练·上肢', kcal: 1940,
-        macro: '蛋白 <strong>134g</strong> · 碳水 <strong>194g</strong> · 脂肪 <strong>61g</strong> · 铁 <strong>42mg</strong>',
+        short: '一', name: '周一', mode: 'strength', shortBadge: '力量', tag: '力量日 · 臀腿+核心',
+        kcal: 1900, protTarget: 134,
+        macro: '蛋白 <strong>134g</strong> · 碳水 <strong>190g</strong> · 脂肪 <strong>58g</strong> · 铁 <strong>42mg</strong>',
+        workout: {
+          title: '练一：下肢臀腿 + 核心塑形',
+          duration: '45 分钟',
+          restSec: 60,
+          restLabel: '组间休息 45–60 秒',
+          goal: '调动全身最大肌群拉高基础代谢，收紧下腹与臀腿线条（不做极限大重量防腿部储水）',
+          items: [
+            { n: '坐姿腿举（倒蹬机）或 哑铃高脚杯深蹲', d: '4 组 × 12–15 次' },
+            { n: '哑铃 / 杠铃罗马尼亚硬拉', d: '4 组 × 12 次', sub: '重点感受臀部与大腿后侧拉伸' },
+            { n: '史密斯 / 器械臀推', d: '4 组 × 15 次' },
+            { n: '坐姿 / 俯卧腿弯举', d: '3 组 × 15 次' },
+            { n: '核心循环组（连续 3 轮）', d: '平板40秒 + 死虫20次' }
+          ]
+        },
+        lunchKcal: 380, lunchProt: 30,
         lunch: [
           { n: '原初佳牛酱牛肉', d: '1 袋 (100g)' },
-          { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
-          { n: '奥邦琥珀酸亚铁片', d: '饭后 1 片', supp: true },
+          { n: '荞麦面（调料只放 1/3–1/2）', d: '1 包 (干重60g)' },
+          { n: '奥邦琥珀酸亚铁片 (100mg)', d: '饭后 1 片', supp: true },
           { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
         ],
-        preTitle: '练前 40 分钟 · 供能加餐', preKcal: 350,
+        preTitle: '练前 40 分钟 · 力量供能加餐', preKcal: 350, preProt: 17,
         pre: [
           { n: '香蕉', d: '1 根 (去皮约110g)' },
           { n: '全麦吐司 / 燕麦面包', d: '2 片 (约95g)' }
         ],
-        dinnerKcal: 490,
+        dinnerKcal: 470, dinnerProt: 43,
         dinner: [
           { n: '水煮蛋', d: '2 个 (约110g)' },
-          { n: '去皮大鸭腿', d: '1 袋 (100g)' },
-          { n: '全麦吐司 / 燕麦面包', d: '1 片 (约48g)' },
-          { n: '圣女果（或清炒绿叶菜）', d: '10 颗 (约150g)' }
-        ]
-      },
-      {
-        short: '二', name: '周二', type: 'train', tag: '练·臀腿', kcal: 1970,
-        macro: '蛋白 <strong>136g</strong> · 碳水 <strong>204g</strong> · 脂肪 <strong>57g</strong> · 铁 <strong>40mg</strong>',
-        lunch: [
-          { n: '即食鸡胸肉', d: '1 袋 (100g)' },
-          { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
-          { n: '奥邦琥珀酸亚铁片', d: '饭后 1 片', supp: true },
-          { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
-        ],
-        preTitle: '练前 40 分钟 · 供能加餐', preKcal: 350,
-        pre: [
-          { n: '香蕉', d: '1 根 (去皮约110g)' },
-          { n: '全麦吐司 / 燕麦面包', d: '2 片 (约95g)' }
-        ],
-        dinnerKcal: 520,
-        dinner: [
-          { n: '食堂水蒸蛋（约2个蛋量）', d: '1 份 (约150g)' },
-          { n: '即食鸡胸肉', d: '0.5–1 袋 (50–100g)' },
-          { n: '全麦吐司（练腿加碳）', d: '2 片 (约95g)' },
-          { n: '食堂清炒绿叶菜', d: '1 份 (约200g)' }
-        ]
-      },
-      {
-        short: '三', name: '周三', type: 'rest', tag: '休息日', kcal: 1680,
-        macro: '蛋白 <strong>119g</strong> · 碳水 <strong>152g</strong> · 脂肪 <strong>58g</strong> · 铁 <strong>42mg</strong>',
-        lunch: [
-          { n: '原初佳牛酱牛肉', d: '1 袋 (100g)' },
-          { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
-          { n: '奥邦琥珀酸亚铁片', d: '饭后 1 片', supp: true },
-          { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
-        ],
-        preTitle: '下午加餐 · 稳情绪防低血糖', preKcal: 95,
-        pre: [
-          { n: '香蕉', d: '1 根 (去皮约110g)' }
-        ],
-        dinnerKcal: 485,
-        dinner: [
-          { n: '水煮蛋', d: '2 个 (约110g)' },
-          { n: '去皮大鸭腿', d: '1 袋 (100g)' },
+          { n: '即食鸡胸肉 或 去皮鸭腿', d: '1 袋 (100g)' },
           { n: '全麦吐司 / 燕麦面包', d: '1 片 (约48g)' },
           { n: '圣女果', d: '10 颗 (约150g)' }
         ]
       },
       {
-        short: '四', name: '周四', type: 'train', tag: '练·背部', kcal: 1940,
-        macro: '蛋白 <strong>132g</strong> · 碳水 <strong>197g</strong> · 脂肪 <strong>56g</strong> · 铁 <strong>40mg</strong>',
+        short: '二', name: '周二', mode: 'rest', shortBadge: '休息', tag: '主动休息日',
+        kcal: 1650, protTarget: 120,
+        macro: '蛋白 <strong>120g</strong> · 碳水 <strong>150g</strong> · 脂肪 <strong>56g</strong> · 铁 <strong>40mg</strong>',
+        workout: {
+          title: '主动休息 · 下肢循环排钠',
+          duration: '全天累计',
+          restSec: 0,
+          restLabel: '不进健身房',
+          goal: '促进周一练腿后的下肢循环与排钠消肿，降低皮质醇',
+          items: [
+            { n: '晚饭后轻松散步', d: '20–30 分钟' },
+            { n: '全天累计步行达标', d: '满 8000 步' }
+          ]
+        },
+        lunchKcal: 360, lunchProt: 31,
+        lunch: [
+          { n: '即食鸡胸肉', d: '1 袋 (100g)' },
+          { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
+          { n: '奥邦琥珀酸亚铁片 (100mg)', d: '饭后 1 片', supp: true },
+          { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
+        ],
+        preTitle: '下午加餐 · 稳情绪防低血糖', preKcal: 95, preProt: 1,
+        pre: [
+          { n: '香蕉', d: '1 根 (去皮约110g)' }
+        ],
+        dinnerKcal: 495, dinnerProt: 44,
+        dinner: [
+          { n: '水煮蛋', d: '2 个 (约110g)' },
+          { n: '去皮大鸭腿', d: '1 袋 (100g)' },
+          { n: '全麦吐司 / 燕麦面包', d: '1 片 (约48g)' },
+          { n: '食堂清炒绿叶菜', d: '1 份 (约200g)' }
+        ]
+      },
+      {
+        short: '三', name: '周三', mode: 'cardio', shortBadge: '有氧', tag: '有氧日 · 爬坡燃脂',
+        kcal: 1720, protTarget: 124,
+        macro: '蛋白 <strong>124g</strong> · 碳水 <strong>154g</strong> · 脂肪 <strong>52g</strong> · 铁 <strong>42mg</strong>',
+        workout: {
+          title: '练二：中低强度爬坡有氧燃脂',
+          duration: '45 分钟',
+          restSec: 0,
+          restLabel: '预计消耗 320–360 kcal',
+          goal: '严禁长跑与 HIIT（防止足底撞击溶血加重缺铁及皮质醇储水压秤）',
+          items: [
+            { n: '跑步机爬坡快走（全程不扶扶手）', d: '持续 45 分钟' },
+            { n: '坡度 & 速度设定', d: '坡度 8%–12% · 4.8–5.5 km/h' },
+            { n: '目标燃脂心率控制', d: '125–140 bpm', sub: '微喘出汗但能完整说出短句' }
+          ]
+        },
+        lunchKcal: 380, lunchProt: 30,
+        lunch: [
+          { n: '原初佳牛酱牛肉', d: '1 袋 (100g)' },
+          { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
+          { n: '奥邦琥珀酸亚铁片 (100mg)', d: '饭后 1 片', supp: true },
+          { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
+        ],
+        preTitle: '练前 30 分钟 · 轻碳水燃脂', preKcal: 95, preProt: 1,
+        pre: [
+          { n: '香蕉', d: '1 根 (去皮约110g)' }
+        ],
+        dinnerKcal: 545, dinnerProt: 49,
+        dinner: [
+          { n: '水煮蛋', d: '2 个 (约110g)' },
+          { n: '即食鸡胸肉', d: '1 袋 (100g)' },
+          { n: '全麦吐司 / 燕麦面包', d: '1 片 (约48g)' },
+          { n: '圣女果', d: '10 颗 (约150g)' }
+        ]
+      },
+      {
+        short: '四', name: '周四', mode: 'strength', shortBadge: '力量', tag: '力量日 · 上肢+爬坡',
+        kcal: 1900, protTarget: 132,
+        macro: '蛋白 <strong>132g</strong> · 碳水 <strong>194g</strong> · 脂肪 <strong>54g</strong> · 铁 <strong>40mg</strong>',
+        workout: {
+          title: '练三：上肢背肩手臂 + 收尾爬坡',
+          duration: '50 分钟',
+          restSec: 45,
+          restLabel: '组间休息 45 秒',
+          goal: '削薄后背厚肉与手臂“拜拜肉”，改善圆肩驼背体态视觉显瘦',
+          items: [
+            { n: '高位下拉（宽握练背）', d: '4 组 × 12–15 次' },
+            { n: '坐姿划船（收紧后背）', d: '4 组 × 12–15 次' },
+            { n: '坐姿哑铃推举（肩部线条）', d: '3 组 × 12–15 次' },
+            { n: '器械推胸 或 上斜哑铃卧推', d: '3 组 × 12–15 次' },
+            { n: '手臂超级组（3 组）', d: '绳索下压15次 + 侧平举15次' },
+            { n: '收尾爬坡有氧', d: '坡度 8% · 5.0 km/h × 15分钟' }
+          ]
+        },
+        lunchKcal: 380, lunchProt: 30,
         lunch: [
           { n: '即食鸡胸肉', d: '1 袋 (100g)' },
           { n: '食堂米饭（换口味）', d: '1 碗 (熟重180–200g)' },
-          { n: '奥邦琥珀酸亚铁片', d: '饭后 1 片', supp: true },
+          { n: '奥邦琥珀酸亚铁片 (100mg)', d: '饭后 1 片', supp: true },
           { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
         ],
-        preTitle: '练前 40 分钟 · 供能加餐', preKcal: 350,
+        preTitle: '练前 40 分钟 · 力量供能加餐', preKcal: 350, preProt: 17,
         pre: [
           { n: '香蕉', d: '1 根 (去皮约110g)' },
           { n: '全麦吐司 / 燕麦面包', d: '2 片 (约95g)' }
         ],
-        dinnerKcal: 490,
+        dinnerKcal: 470, dinnerProt: 41,
         dinner: [
-          { n: '食堂番茄炒蛋（约2个蛋量）', d: '1 份 (约180g)' },
-          { n: '即食鸡胸肉', d: '0.5–1 袋 (50–100g)' },
+          { n: '食堂水蒸蛋 或 番茄炒蛋（约2个蛋量）', d: '1 份 (约160g)' },
+          { n: '即食鸡胸肉', d: '0.5 袋 (50g)' },
           { n: '全麦吐司 / 燕麦面包', d: '1 片 (约48g)' },
-          { n: '圣女果', d: '10 颗 (约150g)' }
+          { n: '食堂清炒绿叶菜', d: '1 份 (约200g)' }
         ]
       },
       {
-        short: '五', name: '周五', type: 'rest', tag: '休息日', kcal: 1680,
-        macro: '蛋白 <strong>119g</strong> · 碳水 <strong>152g</strong> · 脂肪 <strong>58g</strong> · 铁 <strong>42mg</strong>',
+        short: '五', name: '周五', mode: 'rest', shortBadge: '休息', tag: '主动休息日',
+        kcal: 1650, protTarget: 120,
+        macro: '蛋白 <strong>120g</strong> · 碳水 <strong>150g</strong> · 脂肪 <strong>56g</strong> · 铁 <strong>42mg</strong>',
+        workout: {
+          title: '主动休息 · 纯恢复与日常步行',
+          duration: '全天累计',
+          restSec: 0,
+          restLabel: '不进健身房',
+          goal: '让上肢肌群充分修复，保持温和活动量维持代谢',
+          items: [
+            { n: '全天累计步行达标', d: '满 8000 步' }
+          ]
+        },
+        lunchKcal: 380, lunchProt: 30,
         lunch: [
           { n: '原初佳牛酱牛肉', d: '1 袋 (100g)' },
           { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
-          { n: '奥邦琥珀酸亚铁片', d: '饭后 1 片', supp: true },
+          { n: '奥邦琥珀酸亚铁片 (100mg)', d: '饭后 1 片', supp: true },
           { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
         ],
-        preTitle: '下午加餐 · 稳情绪防低血糖', preKcal: 95,
+        preTitle: '下午加餐 · 稳情绪防低血糖', preKcal: 95, preProt: 1,
         pre: [
           { n: '香蕉', d: '1 根 (去皮约110g)' }
         ],
-        dinnerKcal: 485,
+        dinnerKcal: 475, dinnerProt: 45,
         dinner: [
           { n: '水煮蛋', d: '2 个 (约110g)' },
           { n: '去皮大鸭腿', d: '1 袋 (100g)' },
@@ -1135,43 +1563,70 @@
         ]
       },
       {
-        short: '六', name: '周六', type: 'train', tag: '练·全身', kcal: 1940,
-        macro: '蛋白 <strong>133g</strong> · 碳水 <strong>194g</strong> · 脂肪 <strong>58g</strong> · 铁 <strong>40mg</strong>',
+        short: '六', name: '周六', mode: 'cardio', shortBadge: '有氧', tag: '有氧日 · 排酸消肿',
+        kcal: 1720, protTarget: 124,
+        macro: '蛋白 <strong>124g</strong> · 碳水 <strong>154g</strong> · 脂肪 <strong>54g</strong> · 铁 <strong>40mg</strong>',
+        workout: {
+          title: '练四：有氧排酸消肿日',
+          duration: '45 分钟',
+          restSec: 0,
+          restLabel: '为周日空腹称重做准备',
+          goal: '排掉周四力量训练积累的组织液与乳酸水肿，迎来周日最低水分点',
+          items: [
+            { n: '跑步机爬坡快走 或 椭圆机中等阻力', d: '持续 45 分钟' },
+            { n: '爬坡参考参数（不扶扶手）', d: '坡度 8%–12% · 4.8–5.5 km/h' },
+            { n: '目标燃脂心率控制', d: '125–140 bpm' }
+          ]
+        },
+        lunchKcal: 360, lunchProt: 31,
         lunch: [
           { n: '即食鸡胸肉', d: '1 袋 (100g)' },
           { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
-          { n: '奥邦琥珀酸亚铁片', d: '饭后 1 片', supp: true },
+          { n: '奥邦琥珀酸亚铁片 (100mg)', d: '饭后 1 片', supp: true },
           { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
         ],
-        preTitle: '练前 40 分钟（若本周3练改休息）', preKcal: 350,
-        pre: [
-          { n: '香蕉', d: '1 根 (去皮约110g)' },
-          { n: '全麦吐司 / 燕麦面包', d: '2 片 (约95g)' }
-        ],
-        dinnerKcal: 490,
-        dinner: [
-          { n: '食堂水蒸蛋（约2个蛋量）', d: '1 份 (约150g)' },
-          { n: '食堂瘦肉菜 + 清炒绿叶菜', d: '瘦肉100g + 菜200g' },
-          { n: '食堂热米饭', d: '小半碗 (熟重100g)' }
-        ]
-      },
-      {
-        short: '日', name: '周日', type: 'rest', tag: '休息日', kcal: 1680,
-        macro: '蛋白 <strong>119g</strong> · 碳水 <strong>152g</strong> · 脂肪 <strong>57g</strong> · 铁 <strong>42mg</strong>',
-        lunch: [
-          { n: '原初佳牛酱牛肉', d: '1 袋 (100g)' },
-          { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
-          { n: '奥邦琥珀酸亚铁片', d: '饭后 1 片', supp: true },
-          { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
-        ],
-        preTitle: '下午加餐 · 稳情绪防低血糖', preKcal: 95,
+        preTitle: '练前 30 分钟 · 轻碳水燃脂', preKcal: 95, preProt: 1,
         pre: [
           { n: '香蕉', d: '1 根 (去皮约110g)' }
         ],
-        dinnerKcal: 485,
+        dinnerKcal: 565, dinnerProt: 48,
         dinner: [
           { n: '水煮蛋', d: '2 个 (约110g)' },
-          { n: '鸡胸肉 或 去皮鸭腿', d: '0.5–1 袋 (50–100g)' },
+          { n: '即食鸡胸肉 或 去皮鸭腿', d: '1 袋 (100g)' },
+          { n: '全麦吐司 / 燕麦面包', d: '1 片 (约48g)' },
+          { n: '食堂清炒绿叶菜', d: '1 份 (约200g)' }
+        ]
+      },
+      {
+        short: '日', name: '周日', mode: 'rest', shortBadge: '称重', tag: '完全休息 · 早晨称重日',
+        kcal: 1650, protTarget: 120,
+        macro: '蛋白 <strong>120g</strong> · 碳水 <strong>150g</strong> · 脂肪 <strong>52g</strong> · 铁 <strong>42mg</strong>',
+        workout: {
+          title: '完全休息 · 早起空腹称重与复盘',
+          duration: '轻松散步',
+          restSec: 0,
+          restLabel: '周内最低水分点',
+          goal: '固定在周日早晨排便后空腹称重、量腰围，避免日常波动焦虑',
+          items: [
+            { n: '早起排便后空腹称重 + 量肚脐腰围', d: '记录到疗程复测页' },
+            { n: '全天轻松散步放松', d: '不强求步数' }
+          ]
+        },
+        lunchKcal: 380, lunchProt: 30,
+        lunch: [
+          { n: '原初佳牛酱牛肉', d: '1 袋 (100g)' },
+          { n: '荞麦面（调料减半）', d: '1 包 (干重60g)' },
+          { n: '奥邦琥珀酸亚铁片 (100mg)', d: '饭后 1 片', supp: true },
+          { n: '维生素 C 片 (100mg)', d: '饭后 1 片', supp: true }
+        ],
+        preTitle: '下午加餐 · 稳情绪防低血糖', preKcal: 95, preProt: 1,
+        pre: [
+          { n: '香蕉', d: '1 根 (去皮约110g)' }
+        ],
+        dinnerKcal: 475, dinnerProt: 45,
+        dinner: [
+          { n: '水煮蛋', d: '2 个 (约110g)' },
+          { n: '即食鸡胸肉', d: '1 袋 (100g)' },
           { n: '全麦吐司 / 燕麦面包', d: '1 片 (约48g)' },
           { n: '圣女果', d: '10 颗 (约150g)' }
         ]
@@ -1181,15 +1636,17 @@
     const STOCK_DATA = [
       { id: 'milk', cat: 'protein', name: '纯牛奶（250ml 盒装）', qty: 60, unit: '盒', note: '早晚各 1 盒（250ml/盒，共 500ml/天）' },
       { id: 'egg', cat: 'protein', name: '鲜鸡蛋（约 55g/个）', qty: 120, unit: '个', note: '每天 4 个（早 2 晚 2，约 220g/天；每周现买 30 个）' },
-      { id: 'chicken', cat: 'protein', name: '即食鸡胸肉（100g/袋）', qty: 20, unit: '袋', note: '每次 50–100g，每周约 4–5 袋' },
-      { id: 'beef', cat: 'protein', name: '原初佳牛酱牛肉（100g/袋）', qty: 15, unit: '袋', note: '每次 1 袋（100g），每周 4 袋红肉补铁' },
+      { id: 'chicken', cat: 'protein', name: '即食鸡胸肉（100g/袋）', qty: 24, unit: '袋', note: '每次 50–100g，每周约 5–6 袋' },
+      { id: 'beef', cat: 'protein', name: '原初佳牛酱牛肉（100g/袋）', qty: 16, unit: '袋', note: '每次 1 袋（100g），每周 4 袋红肉补铁' },
       { id: 'duck', cat: 'protein', name: '去皮大鸭腿（100g/袋）', qty: 10, unit: '袋', note: '每次 1 袋（100g），提供优质脂肪防皮肤干燥' },
-      { id: 'buckwheat', cat: 'carb', name: '荞麦面（干重 60g/包）', qty: 30, unit: '包', note: '每天 1 包（60g 干面，调料包减半控钠）' },
-      { id: 'toast', cat: 'carb', name: '碧翠园酵母蛋白全麦吐司（约 48g/片）', qty: 120, unit: '片', note: '约 6 箱（20片/箱），早餐 2 片 + 练前 2 片 + 晚 1 片' },
+      { id: 'buckwheat', cat: 'carb', name: '荞麦面（干重 60g/包）', qty: 26, unit: '包', note: '每周 6 包（干面 60g/包，调料包只放 1/3–1/2）' },
+      { id: 'toast', cat: 'carb', name: '碧翠园酵母蛋白全麦吐司（约 48g/片）', qty: 100, unit: '片', note: '约 5 箱（20片/箱）；若早餐常换燕麦可减至 3–4 箱' },
+      { id: 'oats', cat: 'carb', name: '即食纯燕麦片（无糖原味）', qty: 600, unit: 'g', note: '早餐二选一替换（每次 60g 泡热牛奶，约吃 10 次；勿放午餐）' },
       { id: 'banana', cat: 'carb', name: '香蕉（去皮约 110g/根）', qty: 30, unit: '根', note: '每天 1 根，补钾与血清素原料（每周买 1 串 7 根）' },
-      { id: 'tomato', cat: 'carb', name: '圣女果 / 水果胡萝卜（约 300g/盒）', qty: 10, unit: '盒', note: '每次吃 10 颗（约 150g），每周带 2–3 盒免煮补维 A' },
+      { id: 'tomato', cat: 'carb', name: '圣女果 / 水果胡萝卜（约 300g/盒）', qty: 8, unit: '盒', note: '每次吃 10 颗（约 150g），每周带 2 盒免煮补维 A' },
       { id: 'flax', cat: 'supp', name: '熟黄金亚麻籽粉（避光密封）', qty: 450, unit: 'g', note: '每天早餐 15g（约 1.5 勺），补 Omega-3 稳情绪' },
       { id: 'cocoa', cat: 'supp', name: 'Balance Master 生可可粉（5g/条）', qty: 30, unit: '条', note: '每天早餐 1 条（5g）冲热牛奶，补镁抗炎' },
+      { id: 'mag', cat: 'supp', name: 'Swanson 螯合甘氨酸镁（133mg/粒）', qty: 30, unit: '粒', note: '每天睡前 30–60 分钟随温牛奶服用 1 粒，助眠防焦虑' },
       { id: 'iron', cat: 'supp', name: '奥邦琥珀酸亚铁片（100mg/片 · 30片装）', qty: 1, unit: '盒', note: '每天午饭后 1 片配维 C（满 30 天停药）' },
       { id: 'vitc', cat: 'supp', name: '国药准字维生素 C 片（100mg/片）', qty: 30, unit: '片', note: '每天午饭后 1 片，随铁片服用促吸收' },
       { id: 'vitd3', cat: 'supp', name: '维生素 D3（2000IU/粒）', qty: 30, unit: '粒', note: '每天早餐随牛奶服用 1 粒' },
@@ -1198,13 +1655,13 @@
 
     const SWAPS = {
       carb: [
-        { title: '全麦吐司 / 燕麦面包 1 片（约 48g · ~129 kcal）', items: ['食堂熟米饭 约 95g（小半碗）', '食堂杂粮馒头 半个（约 55g）', '宿舍即食纯燕麦片 32g（约 3 满勺）泡热牛奶'] },
-        { title: '荞麦面 1 包（干重 60g · ~220 kcal）', items: ['食堂熟白米饭 / 杂粮饭 1 碗（熟重约 180–200g）', '食堂湿面条 1 碗（沥干约 160g，少喝油汤）', '全麦吐司 2 片（约 95g）或 即食燕麦片 60g'] },
-        { title: '香蕉 1 根（去皮约 110g · ~95 kcal）', items: ['中等苹果 1 个（约 180g）', '全麦吐司 / 燕麦面包 0.7 片（约 35g）', '宿舍即食纯燕麦片 25g（约 2 满勺）'] }
+        { title: '全麦吐司 / 燕麦面包 2 片（约 95g · ~258 kcal）', items: ['宿舍即食纯燕麦片 60g（泡热牛奶，富含 β-葡聚糖稳血糖；仅限早餐避开午餐补铁）', '食堂熟米饭 约 190g（1 碗）', '食堂杂粮馒头 1 个（约 110g）'] },
+        { title: '荞麦面 1 包（干重 60g · ~220 kcal）', items: ['食堂熟白米饭 / 杂粮饭 1 碗（熟重约 180–200g）', '食堂湿面条 1 碗（沥干约 160g，少喝油汤）', '全麦吐司 2 片（约 95g）'] },
+        { title: '香蕉 1 根（去皮约 110g · ~95 kcal）', items: ['中等苹果 1 个（约 180g）', '全麦吐司 / 燕麦面包 0.7 片（约 35g）', '即食纯燕麦片 25g（仅限早晚，避开午饭补铁）'] }
       ],
       prot: [
         { title: '即食鸡胸肉 1 袋 100g（~133 kcal · 24g蛋白）', items: ['食堂去皮卤鸡腿 1 个（约 110g）或 清炒瘦肉片 约 110g', '水煮蛋 3.5 个（2 个全蛋 + 2 个蛋白，约 175g）', '无糖豆浆 400ml + 卤水豆腐 150g'] },
-        { title: '水煮蛋 2 个（约 110g · ~144 kcal · 13g蛋白 · 维A）', items: ['食堂水蒸蛋 1 碗（约 150g，含 2 个蛋量）', '食堂少油番茄炒蛋 1 份（约 180g）', '注意：鸡蛋与牛奶尽量集中放早晚，避开午饭补铁'] }
+        { title: '水煮蛋 2 个（约 110g · ~144 kcal · 13g蛋白 · 维A）', items: ['食堂水蒸蛋 1 碗（约 150g，含 2 个蛋量）', '食堂少油番茄炒蛋 1 份（约 180g）', '注意：鸡蛋、牛奶与燕麦集中放早晚，严格避开午饭补铁'] }
       ],
       iron: [
         { title: '原初佳牛酱牛肉 1 袋 100g（高铁红肉）', items: ['食堂溜鸭血 / 鸭血粉丝里的鸭血 150g（血红素铁极高）', '食堂小炒黄牛肉 / 瘦牛肉片 约 100g（纯肉量）', '临时兜底：猪肝 50g（每周最多 1 次，勿过量）'] }
@@ -1213,7 +1670,11 @@
 
     // State
     let gfDay = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
+    let cycleWeek = getStore('gf_v1_cycle_week', 1);
+    let bfastStaple = getStore('gf_v1_bfast_staple', 'toast'); // 'toast' | 'oats'
+    let lutealMode = getStore('gf_v1_luteal_mode', false);
     let checkedItems = getStore('gf_v1_checked_items', {});
+    let dailyHabits = getStore('gf_v1_daily_habits', {});
     let dairyTs = getStore('gf_v1_dairy_ts', null);
     let waterLog = getStore('gf_v1_water', {});
     let ironDays = getStore('gf_v1_iron_days', []);
@@ -1222,6 +1683,10 @@
     let stockQty = getStore('gf_v1_stock_qty', {});
     let swapCat = 'carb';
     let logs = getStore('gf_v1_logs', { gfW1: '70.0', gfW2: '', gfC1: '', gfC2: '' });
+
+    // Built-in Strength Rest Timer
+    let restTimerEnd = 0;
+    let restTimerHandle = null;
 
     function dateStr() {
       const d = new Date();
@@ -1236,7 +1701,7 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (v === 'plan') renderPlan();
       if (v === 'stock') renderStock();
-      if (v === 'tracker') { renderIronMatrix(); renderSwaps(); }
+      if (v === 'tracker') { renderIronMatrix(); renderSwaps(); renderLutealUI(); }
     }
 
     function selectDay(idx) {
@@ -1244,53 +1709,113 @@
       renderToday();
     }
 
-    function getTodayMeals() {
+    function setCycleWeek(w) {
+      cycleWeek = w;
+      setStore('gf_v1_cycle_week', w);
+      updateTopCyclePill();
+      renderPlan();
+    }
+
+    function updateTopCyclePill() {
+      const cw = CYCLE_WEEKS.find(x => x.week === cycleWeek) || CYCLE_WEEKS[0];
+      document.getElementById('top-cycle-pill').textContent = `${cw.short} · ${cw.tag}`;
+    }
+
+    function setBfastStaple(mode) {
+      bfastStaple = mode;
+      setStore('gf_v1_bfast_staple', mode);
+      renderToday();
+    }
+
+    function startRestTimer(sec) {
+      restTimerEnd = Date.now() + sec * 1000;
+      if (restTimerHandle) clearInterval(restTimerHandle);
+      updateRestTimerUI();
+      restTimerHandle = setInterval(updateRestTimerUI, 250);
+    }
+
+    function stopRestTimer() {
+      restTimerEnd = 0;
+      if (restTimerHandle) { clearInterval(restTimerHandle); restTimerHandle = null; }
+      updateRestTimerUI();
+    }
+
+    function updateRestTimerUI() {
+      const el = document.getElementById('rest-timer-txt');
+      if (!el) return;
+      if (!restTimerEnd) {
+        const d = GF_SCHEDULE[gfDay];
+        el.textContent = `⏱️ ${d.workout.restLabel}`;
+        return;
+      }
+      const rem = Math.ceil((restTimerEnd - Date.now()) / 1000);
+      if (rem <= 0) {
+        restTimerEnd = 0;
+        clearInterval(restTimerHandle);
+        restTimerHandle = null;
+        el.textContent = '🔔 组间休息结束！开始下一组';
+      } else {
+        el.textContent = `⏳ 组间倒计时：${rem} 秒`;
+      }
+    }
+
+    function getTodayData() {
       const d = GF_SCHEDULE[gfDay];
+      const stapleItem = bfastStaple === 'oats'
+        ? { n: '即食纯燕麦片（泡热牛奶）', d: '60g (约6满勺)' }
+        : { n: '全麦吐司 / 燕麦面包', d: '2 片 (约95g)' };
+
       return {
+        day: d,
         label: `${d.name} · ${d.tag}`,
         targetKcal: d.kcal,
+        targetProt: d.protTarget,
         macroHtml: d.macro,
         meals: [
           {
-            id: 'bfast', title: '早餐 · 情绪热饮 + 奶蛋主力', kcal: 560,
+            id: 'bfast', title: '早餐 · 情绪热饮 + 奶蛋主力', kcal: 540, prot: 34,
+            hasStapleSwitch: true,
             items: [
               { n: '热纯牛奶', d: '1 盒 (250ml)' },
               { n: '熟黄金亚麻籽粉', d: '15g (约1.5勺)' },
               { n: 'Balance Master 生可可粉', d: '1 条 (5g)' },
               { n: '水煮蛋', d: '2 个 (约110g)' },
-              { n: '全麦吐司 / 燕麦面包', d: '2 片 (约95g)' },
+              stapleItem,
               { n: '维生素 D3 (2000IU)', d: '随餐 1 粒', supp: true },
               { n: '复合维生素 B 族', d: '随餐 1 片', supp: true }
             ],
-            note: '亚麻籽粉 15g 补 Omega-3 稳情绪，生可可粉 5g 补镁；日常 2 盒牛奶(500ml) + 4 个鸡蛋(约220g) 已自然覆盖全天碘与维 A 需求。',
+            note: '燕麦富含 β-葡聚糖稳血糖，但含植酸会干扰铁吸收，因此与牛奶、鸡蛋统一放早晚，严格避开午饭补铁。',
             isDairy: true
           },
           {
-            id: 'lunch', title: '午餐 · 纯净补铁餐（无奶蛋）', kcal: 380,
+            id: 'lunch', title: '午餐 · 纯净补铁餐（无奶蛋燕麦）', kcal: d.lunchKcal, prot: d.lunchProt,
             items: d.lunch,
-            note: '本餐不碰牛奶和鸡蛋；饭后立刻吞琥珀酸亚铁 + 维 C，铁吸收率翻倍。'
+            note: '本餐严格不碰牛奶、鸡蛋和燕麦；荞麦面调料包只放 1/3–1/2 控钠；饭后立刻吞琥珀酸亚铁 1 片 + 维 C 1 片。'
           },
           {
-            id: 'pre', title: d.preTitle, kcal: d.preKcal,
+            id: 'pre', title: d.preTitle, kcal: d.preKcal, prot: d.preProt,
             items: d.pre
           },
           {
-            id: 'dinner', title: '晚餐 · 奶蛋修复餐', kcal: d.dinnerKcal,
+            id: 'dinner', title: '晚餐 · 奶蛋修复餐', kcal: d.dinnerKcal, prot: d.dinnerProt,
             items: d.dinner,
             isDairy: true
           },
           {
-            id: 'bed', title: '睡前 1 小时 · 助眠温牛奶', kcal: 160,
-            items: [{ n: '温纯牛奶', d: '1 盒 (250ml)' }],
-            note: '色氨酸与钙放松神经、提升深睡眠，与中午补铁间隔超过 7 小时。',
+            id: 'bed', title: '睡前 30–60 分钟 · 助眠放松', kcal: 160, prot: 8,
+            items: [
+              { n: '温纯牛奶', d: '1 盒 (250ml)' },
+              { n: 'Swanson 螯合甘氨酸镁 (133mg)', d: '随饮 1 粒', supp: true }
+            ],
+            note: '色氨酸 + 甘氨酸镁放松神经、改善深睡眠；与中午补铁间隔超过 7 小时。',
             isDairy: true
           }
         ]
       };
     }
 
-    function toggleItem(mealId, itemIdx, isDairy) {
-      const k = `${dateStr()}_gf_${gfDay}_${mealId}_${itemIdx}`;
+    function toggleItem(groupId, itemIdx, isDairy) {
+      const k = `${dateStr()}_gf_${gfDay}_${groupId}_${itemIdx}`;
       const next = !checkedItems[k];
       checkedItems[k] = next;
       setStore('gf_v1_checked_items', checkedItems);
@@ -1302,14 +1827,14 @@
       renderToday();
     }
 
-    function toggleWholeMeal(mealId, count, isDairy) {
+    function toggleWholeGroup(groupId, count, isDairy) {
       let allChecked = true;
       for (let i = 0; i < count; i++) {
-        if (!checkedItems[`${dateStr()}_gf_${gfDay}_${mealId}_${i}`]) allChecked = false;
+        if (!checkedItems[`${dateStr()}_gf_${gfDay}_${groupId}_${i}`]) allChecked = false;
       }
       const targetState = !allChecked;
       for (let i = 0; i < count; i++) {
-        checkedItems[`${dateStr()}_gf_${gfDay}_${mealId}_${i}`] = targetState;
+        checkedItems[`${dateStr()}_gf_${gfDay}_${groupId}_${i}`] = targetState;
       }
       setStore('gf_v1_checked_items', checkedItems);
       if (isDairy && targetState) {
@@ -1330,42 +1855,132 @@
     }
 
     function toggleNote(el) {
-      const body = el.nextElementSibling;
-      body.classList.toggle('open');
+      el.nextElementSibling.classList.toggle('open');
+    }
+
+    function toggleDailyHabit(key) {
+      const k = `${dateStr()}_${key}`;
+      dailyHabits[k] = !dailyHabits[k];
+      setStore('gf_v1_daily_habits', dailyHabits);
+      renderTrio();
+    }
+
+    function renderTrio() {
+      document.getElementById('water-val').textContent = waterLog[`${dateStr()}_gf`] || 0;
+      const stepsDone = !!dailyHabits[`${dateStr()}_steps`];
+      const sodDone = !!dailyHabits[`${dateStr()}_sodium`];
+      const ps = document.getElementById('pill-steps');
+      const pn = document.getElementById('pill-sodium');
+      ps.classList.toggle('done', stepsDone);
+      ps.textContent = stepsDone ? '✓ 已满 8000 步' : '👟 今日步行满 8000 步';
+      pn.classList.toggle('done', sodDone);
+      pn.textContent = sodDone ? '✓ 调料包已减半控钠' : '🧂 调料包仅放 1/3–1/2';
     }
 
     function renderToday() {
+      updateTopCyclePill();
       const strip = document.getElementById('day-strip');
       strip.innerHTML = GF_SCHEDULE.map((d, i) => `
         <button class="day-btn ${i === gfDay ? 'active' : ''}" onclick="selectDay(${i})">
           <span class="d-lbl">${d.short}</span>
-          <span class="d-sub ${d.type}">${d.type === 'train' ? '练' : '休'}</span>
+          <span class="d-sub ${d.mode}">${d.shortBadge}</span>
         </button>
       `).join('');
+
+      document.getElementById('luteal-banner').style.display = lutealMode ? 'flex' : 'none';
+      document.getElementById('sunday-weigh-banner').style.display = (!lutealMode && gfDay === 6) ? 'flex' : 'none';
       updateIronStrip();
 
-      const plan = getTodayMeals();
+      const plan = getTodayData();
+      const d = plan.day;
+      const wo = d.workout;
       document.getElementById('today-label').textContent = plan.label;
       document.getElementById('kcal-target').textContent = plan.targetKcal;
       document.getElementById('macro-line').innerHTML = plan.macroHtml;
 
+      // Render Workout Card
+      let woChecked = 0;
+      wo.items.forEach((_, idx) => {
+        if (checkedItems[`${dateStr()}_gf_${gfDay}_wo_${idx}`]) woChecked++;
+      });
+      const woDone = woChecked === wo.items.length;
+
+      const cw = CYCLE_WEEKS.find(x => x.week === cycleWeek) || CYCLE_WEEKS[0];
+      const weekCue = d.mode === 'strength' ? cw.strengthCue : d.mode === 'cardio' ? cw.cardioCue : wo.goal;
+
+      document.getElementById('workout-container').innerHTML = `
+        <div class="workout-card type-${d.mode} ${woDone ? 'completed' : ''}">
+          <div class="meal-head">
+            <div class="meal-title">${wo.title} <span class="kcal-tag">${wo.duration}</span></div>
+            <button class="meal-all-btn" onclick="toggleWholeGroup('wo', ${wo.items.length}, false)">
+              ${woDone ? '✓ 已完成' : '训练打卡'}
+            </button>
+          </div>
+          <div class="wo-meta">
+            <span class="wo-chip ${d.mode}">${d.tag}</span>
+            <span class="wo-chip">${wo.restLabel}</span>
+            <span class="wo-chip">${cw.short}·${cw.tag}</span>
+          </div>
+          ${wo.restSec > 0 ? `
+            <div class="rest-timer-bar">
+              <span id="rest-timer-txt">⏱️ ${wo.restLabel}</span>
+              <div class="rt-btns">
+                <button class="rt-btn" onclick="startRestTimer(45)">45秒</button>
+                <button class="rt-btn" onclick="startRestTimer(60)">60秒</button>
+                <button class="rt-btn" onclick="stopRestTimer()">停</button>
+              </div>
+            </div>
+          ` : ''}
+          ${wo.items.map((it, idx) => {
+            const ck = !!checkedItems[`${dateStr()}_gf_${gfDay}_wo_${idx}`];
+            return `
+              <div class="item-row ${ck ? 'checked' : ''}" onclick="toggleItem('wo', ${idx}, false)">
+                <div class="item-left">
+                  <div class="cb">${ck ? '✓' : ''}</div>
+                  <div>
+                    <div class="item-name">${it.n}</div>
+                    ${it.sub ? `<div class="item-sub">${it.sub}</div>` : ''}
+                  </div>
+                </div>
+                <div class="item-dose ${d.mode === 'strength' ? 'wo' : ''}">${it.d}</div>
+              </div>
+            `;
+          }).join('')}
+          <div class="note-toggle" onclick="toggleNote(this)">
+            <span>${cw.short}执行重点说明</span><span>展开 ▾</span>
+          </div>
+          <div class="note-body">${wo.goal}<br><strong>本周节奏：</strong>${weekCue}</div>
+        </div>
+      `;
+      updateRestTimerUI();
+
+      // Render Meals
       let doneKcal = 0;
+      let doneProt = 0;
       const html = plan.meals.map(m => {
         let checkedCount = 0;
         m.items.forEach((_, idx) => {
           if (checkedItems[`${dateStr()}_gf_${gfDay}_${m.id}_${idx}`]) checkedCount++;
         });
         const isMealDone = checkedCount === m.items.length;
-        doneKcal += Math.round(m.kcal * (checkedCount / m.items.length));
+        const ratio = checkedCount / m.items.length;
+        doneKcal += Math.round(m.kcal * ratio);
+        doneProt += Math.round(m.prot * ratio);
 
         return `
           <div class="meal-card ${isMealDone ? 'completed' : ''}">
             <div class="meal-head">
               <div class="meal-title">${m.title} <span class="kcal-tag">${m.kcal} kcal</span></div>
-              <button class="meal-all-btn" onclick="toggleWholeMeal('${m.id}', ${m.items.length}, ${!!m.isDairy})">
+              <button class="meal-all-btn" onclick="toggleWholeGroup('${m.id}', ${m.items.length}, ${!!m.isDairy})">
                 ${isMealDone ? '✓ 已完成' : '全餐打卡'}
               </button>
             </div>
+            ${m.hasStapleSwitch ? `
+              <div class="staple-switch">
+                <button class="staple-btn ${bfastStaple === 'toast' ? 'active' : ''}" onclick="setBfastStaple('toast')">🍞 全麦吐司 2片(95g)</button>
+                <button class="staple-btn ${bfastStaple === 'oats' ? 'active' : ''}" onclick="setBfastStaple('oats')">🥣 即食纯燕麦 60g</button>
+              </div>
+            ` : ''}
             ${m.items.map((it, idx) => {
               const ck = !!checkedItems[`${dateStr()}_gf_${gfDay}_${m.id}_${idx}`];
               return `
@@ -1389,9 +2004,14 @@
       }).join('');
 
       document.getElementById('meals-container').innerHTML = html;
+      const kcalPct = Math.min(100, Math.round((doneKcal / plan.targetKcal) * 100));
+      const protPct = Math.min(100, Math.round((doneProt / plan.targetProt) * 100));
       document.getElementById('kcal-done').textContent = doneKcal;
-      document.getElementById('kcal-fill').style.width = Math.min(100, Math.round((doneKcal / plan.targetKcal) * 100)) + '%';
-      renderWater();
+      document.getElementById('kcal-pct').textContent = kcalPct + '%';
+      document.getElementById('kcal-fill').style.width = kcalPct + '%';
+      document.getElementById('prot-txt').textContent = `${doneProt} / ${plan.targetProt}g`;
+      document.getElementById('prot-fill').style.width = protPct + '%';
+      renderTrio();
     }
 
     function handleIronStripAction() {
@@ -1411,23 +2031,23 @@
       if (!strip) return;
 
       if (!dairyTs) {
-        strip.className = 'iron-strip safe';
+        strip.className = 'banner-strip safe';
         msg.textContent = '✅ 可安心服铁：午饭后吞琥珀酸亚铁 1 片 + 维 C 1 片';
         btn.textContent = '刚吃奶/蛋';
         return;
       }
       const remain = (dairyTs + 7200000) - Date.now();
       if (remain <= 0) {
-        strip.className = 'iron-strip safe';
-        msg.textContent = '✅ 2 小时避奶蛋已满！现在吃铁片 + 维 C 吸收最佳';
+        strip.className = 'banner-strip safe';
+        msg.textContent = '✅ 2 小时避奶蛋/燕麦已满！午饭后服铁吸收最佳';
         btn.textContent = '重新计时';
       } else {
         const h = Math.floor(remain / 3600000);
         const m = Math.floor((remain % 3600000) / 60000);
         const s = Math.floor((remain % 60000) / 1000);
         const pad = n => String(n).padStart(2, '0');
-        strip.className = 'iron-strip wait';
-        msg.textContent = `⏳ 奶蛋钙缓冲中，${pad(h)}:${pad(m)}:${pad(s)} 后可服铁片`;
+        strip.className = 'banner-strip wait';
+        msg.textContent = `⏳ 钙/蛋/植酸缓冲中，${pad(h)}:${pad(m)}:${pad(s)} 后可服铁片`;
         btn.textContent = '清除计时';
       }
     }
@@ -1437,36 +2057,61 @@
       const k = `${dateStr()}_gf`;
       waterLog[k] = (waterLog[k] || 0) + ml;
       setStore('gf_v1_water', waterLog);
-      renderWater();
+      renderTrio();
     }
     function resetWater() {
       waterLog[`${dateStr()}_gf`] = 0;
       setStore('gf_v1_water', waterLog);
-      renderWater();
-    }
-    function renderWater() {
-      document.getElementById('water-val').textContent = waterLog[`${dateStr()}_gf`] || 0;
+      renderTrio();
     }
 
-    // View 2: Full Week Overview
+    // View 2: 4-Week Cycle Roadmap & Weekly Overview
     function renderPlan() {
-      document.getElementById('plan-fixed-card').innerHTML = `
-        <div class="sec-title"><span>每日固定标配（早起 & 睡前）</span></div>
-        <div class="wd-grid">
-          <b>早餐</b><span>热纯牛奶 250ml + 亚麻籽粉 15g(1.5勺) + 生可可粉 5g(1条) + 水煮蛋 2个(约110g) + 全麦吐司 2片(约95g) + <b>维D3 1粒 & 复合维B 1片</b></span>
-          <b>午后</b><span>午饭不碰奶和蛋，饭后立刻吞 <b>奥邦琥珀酸亚铁 1片(100mg) + 维C 1片(100mg)</b>（满30天停药）</span>
-          <b>睡前</b><span>睡前 1 小时温纯牛奶 250ml（每天 2 盒奶 500ml + 4 个蛋约 220g 已自然覆盖全天碘与维 A）</span>
+      const cw = CYCLE_WEEKS.find(x => x.week === cycleWeek) || CYCLE_WEEKS[0];
+      document.getElementById('plan-cycle-roadmap').innerHTML = `
+        <div class="sec-title">
+          <span>4 周渐进周期循环规划</span>
+          <span style="font-size:12px; color:var(--accent-dark);">点击切换当前周</span>
+        </div>
+        <div style="font-size:12.5px; color:var(--text-2); margin-bottom:9px;">
+          每周固定 <b>2 力量（一/四）+ 2 爬坡有氧（三/六）+ 3 休息（二/五/日）</b>，每 4 周为一轮渐进大循环；全周日均 ~1745 kcal，稳定制造约 500 kcal/天干净缺口。
+        </div>
+        <div class="cycle-tabs">
+          ${CYCLE_WEEKS.map(w => `
+            <button class="cycle-tab ${w.week === cycleWeek ? 'active' : ''}" onclick="setCycleWeek(${w.week})">
+              <strong>${w.short}</strong>
+              <span>${w.tag}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="cycle-detail">
+          <div style="font-weight:800; color:var(--accent-dark); margin-bottom:4px;">${cw.title}</div>
+          <div><b>力量节奏：</b>${cw.strengthCue}</div>
+          <div style="margin-top:3px;"><b>有氧参数：</b>${cw.cardioCue}</div>
+          <div style="margin-top:3px;"><b>周期节点：</b>${cw.milestone}</div>
         </div>
       `;
-      document.getElementById('plan-cycle-card').innerHTML = `
-        <div class="sec-title"><span>周一至周日循环总览（172cm / 70kg）</span></div>
+
+      document.getElementById('plan-fixed-card').innerHTML = `
+        <div class="sec-title"><span>每日固定基石 & 避坑铁律</span></div>
+        <div class="wd-grid">
+          <b>早餐</b><span>热纯牛奶 250ml + 亚麻籽粉 15g(1.5勺) + 生可可粉 5g(1条) + 水煮蛋 2个(约110g) + <b>全麦吐司 2片(95g) 或 即食纯燕麦 60g</b> + <b>维D3 1粒 & 复合维B 1片</b></span>
+          <b>午后</b><span>午餐严格不碰奶、蛋、燕麦；饭后立刻吞 <b>奥邦琥珀酸亚铁 1片(100mg) + 维C 1片(100mg)</b>（满 30 天停药）</span>
+          <b>睡前</b><span>睡前 30–60 分钟温纯牛奶 250ml + <b>Swanson 螯合甘氨酸镁 1粒(133mg)</b></span>
+          <b>铁律</b><span>严禁长跑与 HIIT；严禁额外补钙片；每天温水 2000ml + 步行 8000 步 + 调料包减半</span>
+        </div>
+      `;
+
+      document.getElementById('plan-week-card').innerHTML = `
+        <div class="sec-title"><span>周一至周日 · 训练饮食联动表</span></div>
         ${GF_SCHEDULE.map(d => `
           <div class="week-day-block">
             <div class="wd-head">
-              <span class="wd-name">${d.name}（~${d.kcal} kcal）</span>
-              <span class="wd-badge ${d.type}">${d.tag}</span>
+              <span class="wd-name">${d.name}（~${d.kcal} kcal · 蛋白 ${d.protTarget}g）</span>
+              <span class="wd-badge ${d.mode}">${d.tag}</span>
             </div>
             <div class="wd-grid">
+              <b>训练</b><span>${d.workout.title}（${d.workout.duration} · ${d.workout.restLabel}）</span>
               <b>午餐</b><span>${d.lunch.slice(0, 2).map(x => x.n + ' ' + x.d).join(' + ')}</span>
               <b>加餐</b><span>${d.pre.map(x => x.n + ' ' + x.d).join(' + ')}</span>
               <b>晚餐</b><span>${d.dinner.map(x => x.n + ' ' + x.d).join(' + ')}</span>
@@ -1580,11 +2225,28 @@
       const body = unbought.length
         ? unbought.map(it => `- ${it.name}：${it.qty}${it.unit}（${it.note}）`).join('\n')
         : '当前清单已全部买齐。';
-      const text = `【宿舍健身饮食采购单 · 30天女生版】\n${body}`;
+      const text = `【女生一周四练减脂采购单 · 30天版】\n${body}`;
       copyTextSafe(text, '未买齐清单', '已复制到剪贴板，可直接粘贴发微信：', '请长按全选下方文字复制：');
     }
 
-    // View 4: Tracker, Swaps & Backup
+    // View 4: Tracker, Luteal Mode, Swaps & Backup
+    function toggleLutealMode() {
+      lutealMode = !lutealMode;
+      setStore('gf_v1_luteal_mode', lutealMode);
+      renderLutealUI();
+      renderToday();
+    }
+
+    function renderLutealUI() {
+      const sw = document.getElementById('luteal-sw');
+      const box = document.getElementById('weigh-box');
+      const msg = document.getElementById('weigh-protected-msg');
+      if (!sw) return;
+      sw.classList.toggle('on', lutealMode);
+      box.style.display = lutealMode ? 'none' : 'block';
+      msg.style.display = lutealMode ? 'block' : 'none';
+    }
+
     function toggleIronCell(day) {
       const idx = ironDays.indexOf(day);
       if (idx > -1) ironDays.splice(idx, 1);
@@ -1654,12 +2316,16 @@
 
     function exportBackup() {
       const payload = JSON.stringify({
-        v: 'gf-1',
+        v: 'gf-2',
+        cycleWeek,
+        bfastStaple,
+        lutealMode,
         ironDays,
         stockBought,
         stockQty,
         logs,
         checkedItems,
+        dailyHabits,
         waterLog
       });
       copyTextSafe(payload, '数据备份码', '已复制到剪贴板，请妥善保存：', '请长按全选下方备份码复制保存：');
@@ -1673,6 +2339,9 @@
       try {
         const raw = document.getElementById('modal-text').value.trim();
         const data = JSON.parse(raw);
+        if (typeof data.cycleWeek === 'number') { cycleWeek = data.cycleWeek; setStore('gf_v1_cycle_week', cycleWeek); }
+        if (data.bfastStaple) { bfastStaple = data.bfastStaple; setStore('gf_v1_bfast_staple', bfastStaple); }
+        if (typeof data.lutealMode === 'boolean') { lutealMode = data.lutealMode; setStore('gf_v1_luteal_mode', lutealMode); }
         if (Array.isArray(data.ironDays)) { ironDays = data.ironDays; setStore('gf_v1_iron_days', ironDays); }
         if (data.stockBought) {
           const normalized = {};
@@ -1694,9 +2363,12 @@
           setStore('gf_v1_logs', logs);
         }
         if (data.checkedItems) { checkedItems = data.checkedItems; setStore('gf_v1_checked_items', checkedItems); }
+        if (data.dailyHabits) { dailyHabits = data.dailyHabits; setStore('gf_v1_daily_habits', dailyHabits); }
         if (data.waterLog) { waterLog = data.waterLog; setStore('gf_v1_water', waterLog); }
         renderToday();
+        renderPlan();
         renderIronMatrix();
+        renderLutealUI();
         renderStock();
         loadBodyLogs();
         document.getElementById('modal-copy').classList.remove('open');
@@ -1719,6 +2391,7 @@
     // Boot
     renderToday();
     loadBodyLogs();
+    renderLutealUI();
     setInterval(updateIronStrip, 1000);
   </script>
 </body>
