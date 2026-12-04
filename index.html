@@ -59,8 +59,9 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -webkit-text-size-adjust: 100%;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
+      height: auto;
+      min-height: 100%;
+      -webkit-overflow-scrolling: touch;
     }
 
     button, .item-row, .stock-left, .im-cell, .note-toggle, .quick-pill {
@@ -71,8 +72,8 @@
       max-width: 520px;
       margin: 0 auto;
       min-height: 100vh;
-      min-height: 100dvh;
-      padding-bottom: calc(78px + var(--safe-bottom));
+      padding-bottom: calc(84px + var(--safe-bottom));
+      overflow-x: clip;
     }
 
     /* Sticky Topbar */
@@ -1295,6 +1296,18 @@
         <!-- 今日训练打卡 -->
         <div id="workout-container"></div>
 
+        <!-- 饮食节奏模式切换（少量多餐防胀气 vs 标准五餐） -->
+        <div class="strip-card" style="padding:8px 10px;">
+          <div style="font-size:12px; font-weight:800; color:var(--text-2); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+            <span>饮食拆分模式（4 蛋 + 悦鲜活不减量）</span>
+            <span style="color:var(--accent-dark);">10:00–14:00 严格无奶蛋</span>
+          </div>
+          <div class="staple-switch" style="margin-bottom:0;">
+            <button class="staple-btn active" id="mode-split" onclick="setMealMode('split')">🌿 少量多餐（防胀气）</button>
+            <button class="staple-btn" id="mode-std" onclick="setMealMode('std')">🥣 标准五餐</button>
+          </div>
+        </div>
+
         <!-- 今日饮食打卡 -->
         <div id="meals-container" style="display:flex; flex-direction:column; gap:10px;"></div>
 
@@ -1825,17 +1838,17 @@
     ];
 
     const STOCK_DATA = [
-      { id: 'milk', cat: 'protein', name: '纯牛奶（250ml 盒装）', qty: 60, unit: '盒', note: '早晚各 1 盒（250ml/盒，共 500ml/天）' },
-      { id: 'egg', cat: 'protein', name: '鲜鸡蛋（约 55g/个）', qty: 120, unit: '个', note: '每天 4 个（早 2 晚 2，约 220g/天；每周现买 30 个）' },
+      { id: 'milk', cat: 'protein', name: '悦鲜活鲜牛奶（250ml 盒装）', qty: 60, unit: '盒', note: '早晚各 1 盒（共 500ml/天）；少量多餐可拆半盒温热小口慢喝' },
+      { id: 'egg', cat: 'protein', name: '鲜鸡蛋（约 55g/个）', qty: 120, unit: '个', note: '每天 4 个不减量（早1+上午1+晚2，约 220g/天；每周现买 30 个）' },
       { id: 'chicken', cat: 'protein', name: '即食鸡胸肉（100g/袋）', qty: 24, unit: '袋', note: '每次 50–100g，每周约 5–6 袋' },
       { id: 'beef', cat: 'protein', name: '原初佳牛酱牛肉（100g/袋）', qty: 16, unit: '袋', note: '每次 1 袋（100g），每周 4 袋红肉补铁' },
       { id: 'duck', cat: 'protein', name: '去皮大鸭腿（100g/袋）', qty: 10, unit: '袋', note: '每次 1 袋（100g），提供优质脂肪防皮肤干燥' },
-      { id: 'buckwheat', cat: 'carb', name: '荞麦面（干重 60g/包）', qty: 26, unit: '包', note: '每周 6 包（干面 60g/包，调料包只放 1/3–1/2）' },
+      { id: 'buckwheat', cat: 'carb', name: '荞麦面（干重 60g/包）', qty: 20, unit: '包', note: '每周 3–4 包（干面 60g/包，调料仅放 1/3–1/2；其余天数可换白米饭防胀气）' },
       { id: 'toast', cat: 'carb', name: '碧翠园酵母蛋白全麦吐司（约 48g/片）', qty: 100, unit: '片', note: '约 5 箱（20片/箱）；若早餐常换燕麦可减至 3–4 箱' },
-      { id: 'oats', cat: 'carb', name: '即食纯燕麦片（无糖原味）', qty: 600, unit: 'g', note: '早餐二选一替换（每次 60g 泡热牛奶，约吃 10 次；勿放午餐）' },
-      { id: 'banana', cat: 'carb', name: '香蕉（去皮约 110g/根）', qty: 30, unit: '根', note: '每天 1 根，补钾与血清素原料（每周买 1 串 7 根）' },
+      { id: 'oats', cat: 'carb', name: '即食纯燕麦片（无糖原味）', qty: 600, unit: 'g', note: '早餐二选一替换（少量多餐每次 30g×2；严禁放午餐）' },
+      { id: 'banana', cat: 'carb', name: '香蕉（去皮约 110g/根）', qty: 30, unit: '根', note: '每天 1 根，选表皮全黄熟透防产气（每周买 1 串 7 根）' },
       { id: 'tomato', cat: 'carb', name: '圣女果 / 水果胡萝卜（约 300g/盒）', qty: 8, unit: '盒', note: '每次吃 10 颗（约 150g），每周带 2 盒免煮补维 A' },
-      { id: 'flax', cat: 'supp', name: '熟黄金亚麻籽粉（避光密封）', qty: 450, unit: 'g', note: '每天早餐 15g（约 1.5 勺），补 Omega-3 稳情绪' },
+      { id: 'flax', cat: 'supp', name: '熟黄金亚麻籽粉（避光密封）', qty: 300, unit: 'g', note: '防胀气期每天先吃 5–7g（半勺），肠胃适应后再加回 15g' },
       { id: 'cocoa', cat: 'supp', name: 'Balance Master 生可可粉（5g/条）', qty: 30, unit: '条', note: '每天早餐 1 条（5g）冲热牛奶，补镁抗炎' },
       { id: 'mag', cat: 'supp', name: 'Swanson 螯合甘氨酸镁（133mg/粒）', qty: 30, unit: '粒', note: '每天睡前 30–60 分钟随温牛奶服用 1 粒，助眠防焦虑' },
       { id: 'iron', cat: 'supp', name: '奥邦琥珀酸亚铁片（100mg/片 · 30片装）', qty: 1, unit: '盒', note: '每天午饭后 1 片配维 C（满 30 天停药）' },
@@ -1862,6 +1875,7 @@
     // State
     let gfDay = new Date().getDay() === 0 ? 6 : new Date().getDay() - 1;
     let cycleWeek = getStore('gf_v1_cycle_week', 1);
+    let mealMode = getStore('gf_v1_meal_mode', 'split'); // 'split' (少量多餐防胀气) | 'std' (标准五餐)
     let bfastStaple = getStore('gf_v1_bfast_staple', 'toast'); // 'toast' | 'oats'
     let lutealMode = getStore('gf_v1_luteal_mode', false);
     let checkedItems = getStore('gf_v1_checked_items', {});
@@ -1890,7 +1904,7 @@
         document.getElementById('view-' + id).classList.toggle('active', id === v);
         document.getElementById('nav-' + id).classList.toggle('active', id === v);
       });
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
       if (v === 'plan') renderPlan();
       if (v === 'stock') renderStock();
       if (v === 'tracker') { renderIronMatrix(); renderSwaps(); renderLutealUI(); }
@@ -1911,6 +1925,12 @@
     function updateTopCyclePill() {
       const cw = CYCLE_WEEKS.find(x => x.week === cycleWeek) || CYCLE_WEEKS[0];
       document.getElementById('top-cycle-pill').textContent = `${cw.short} · ${cw.tag}`;
+    }
+
+    function setMealMode(m) {
+      mealMode = m;
+      setStore('gf_v1_meal_mode', m);
+      renderToday();
     }
 
     function setBfastStaple(mode) {
@@ -1953,9 +1973,58 @@
 
     function getTodayData() {
       const d = GF_SCHEDULE[gfDay];
-      const stapleItem = bfastStaple === 'oats'
+      const stapleFull = bfastStaple === 'oats'
         ? { n: '即食纯燕麦片（泡热牛奶）', d: '60g (约6满勺)' }
         : { n: '全麦吐司 / 燕麦面包', d: '2 片 (约95g)' };
+      const stapleHalf = bfastStaple === 'oats'
+        ? { n: '即食纯燕麦片（泡温奶）', d: '30g (约3满勺)' }
+        : { n: '全麦吐司 / 燕麦面包', d: '1 片 (约48g)' };
+
+      const morningMeals = mealMode === 'split'
+        ? [
+            {
+              id: 'bfastA', title: '早餐 A（7:30–8:00）· 轻负担起步', kcal: 280, prot: 17,
+              hasStapleSwitch: true,
+              items: [
+                { n: '温热悦鲜活鲜牛奶', d: '半盒 (125ml)' },
+                { n: '熟黄金亚麻籽粉（防胀气先减半）', d: '5–7g (半勺)' },
+                { n: 'Balance Master 生可可粉', d: '1 条 (5g)' },
+                { n: '水煮蛋', d: '1 个 (约55g)' },
+                stapleHalf,
+                { n: '维生素 D3 (2000IU)', d: '随餐 1 粒', supp: true },
+                { n: '复合维生素 B 族', d: '随餐 1 片', supp: true }
+              ],
+              note: '牛奶温热后小口慢喝（忌冰饮、不用吸管）；单次只喝 125ml 悦鲜活 + 1 个蛋 + 半勺亚麻籽，大幅降低肠道产气。',
+              isDairy: true
+            },
+            {
+              id: 'bfastB', title: '上午加餐（9:30–10:00）· 补齐奶蛋', kcal: 260, prot: 17,
+              items: [
+                { n: '温热悦鲜活鲜牛奶（剩下半盒）', d: '半盒 (125ml)' },
+                { n: '水煮蛋（第 2 个）', d: '1 个 (约55g)' },
+                stapleHalf
+              ],
+              note: '务必在 10:00 前吃完，确保距 12:00 午饭服铁间隔 ≥2 小时；10:00–14:00 严格不碰奶、蛋、燕麦。',
+              isDairy: true
+            }
+          ]
+        : [
+            {
+              id: 'bfast', title: '早餐 · 情绪热饮 + 奶蛋主力', kcal: 540, prot: 34,
+              hasStapleSwitch: true,
+              items: [
+                { n: '温热悦鲜活鲜牛奶', d: '1 盒 (250ml)' },
+                { n: '熟黄金亚麻籽粉', d: '15g (约1.5勺)' },
+                { n: 'Balance Master 生可可粉', d: '1 条 (5g)' },
+                { n: '水煮蛋', d: '2 个 (约110g)' },
+                stapleFull,
+                { n: '维生素 D3 (2000IU)', d: '随餐 1 粒', supp: true },
+                { n: '复合维生素 B 族', d: '随餐 1 片', supp: true }
+              ],
+              note: '燕麦富含 β-葡聚糖稳血糖，但含植酸会干扰铁吸收，因此与牛奶、鸡蛋统一放早晚，严格避开午饭补铁。',
+              isDairy: true
+            }
+          ];
 
       return {
         day: d,
@@ -1964,42 +2033,32 @@
         targetProt: d.protTarget,
         macroHtml: d.macro,
         meals: [
+          ...morningMeals,
           {
-            id: 'bfast', title: '早餐 · 情绪热饮 + 奶蛋主力', kcal: 540, prot: 34,
-            hasStapleSwitch: true,
-            items: [
-              { n: '热纯牛奶', d: '1 盒 (250ml)' },
-              { n: '熟黄金亚麻籽粉', d: '15g (约1.5勺)' },
-              { n: 'Balance Master 生可可粉', d: '1 条 (5g)' },
-              { n: '水煮蛋', d: '2 个 (约110g)' },
-              stapleItem,
-              { n: '维生素 D3 (2000IU)', d: '随餐 1 粒', supp: true },
-              { n: '复合维生素 B 族', d: '随餐 1 片', supp: true }
-            ],
-            note: '燕麦富含 β-葡聚糖稳血糖，但含植酸会干扰铁吸收，因此与牛奶、鸡蛋统一放早晚，严格避开午饭补铁。',
-            isDairy: true
-          },
-          {
-            id: 'lunch', title: '午餐 · 纯净补铁餐（无奶蛋燕麦）', kcal: d.lunchKcal, prot: d.lunchProt,
+            id: 'lunch', title: '午餐（12:00–12:30）· 纯净补铁餐', kcal: d.lunchKcal, prot: d.lunchProt,
             items: d.lunch,
-            note: '本餐严格不碰牛奶、鸡蛋和燕麦；荞麦面调料包只放 1/3–1/2 控钠；饭后立刻吞琥珀酸亚铁 1 片 + 维 C 1 片。'
+            note: '本餐严格不碰牛奶、鸡蛋和燕麦；防胀气期间一半天数可用食堂白米饭(熟重180g)替换荞麦面，几乎零产气；调料包只放 1/3–1/2。'
           },
           {
             id: 'pre', title: d.preTitle, kcal: d.preKcal, prot: d.preProt,
-            items: d.pre
+            items: d.pre,
+            note: '香蕉选表皮全黄熟透的（发青香蕉抗性淀粉高、极易放屁）。'
           },
           {
-            id: 'dinner', title: '晚餐 · 奶蛋修复餐', kcal: d.dinnerKcal, prot: d.dinnerProt,
+            id: 'dinner', title: '晚餐（18:00–18:30）· 奶蛋修复餐', kcal: d.dinnerKcal, prot: d.dinnerProt,
             items: d.dinner,
+            note: mealMode === 'split' ? '晚餐 2 个鸡蛋优先吃水蒸蛋更好消化，也可拆成晚饭 1 个 + 20:00 吃第 4 个。' : '',
             isDairy: true
           },
           {
-            id: 'bed', title: '睡前 30–60 分钟 · 助眠放松', kcal: 160, prot: 8,
+            id: 'bed', title: mealMode === 'split' ? '晚间/睡前（19:30–22:00）· 分次温奶助眠' : '睡前 30–60 分钟 · 助眠放松', kcal: 160, prot: 8,
             items: [
-              { n: '温纯牛奶', d: '1 盒 (250ml)' },
-              { n: 'Swanson 螯合甘氨酸镁 (133mg)', d: '随饮 1 粒', supp: true }
+              { n: '温热悦鲜活鲜牛奶', d: mealMode === 'split' ? '1 盒 (250ml · 分2次或慢喝)' : '1 盒 (250ml)' },
+              { n: 'Swanson 螯合甘氨酸镁 (133mg)', d: '睡前 1 粒', supp: true }
             ],
-            note: '色氨酸 + 甘氨酸镁放松神经、改善深睡眠；与中午补铁间隔超过 7 小时。',
+            note: mealMode === 'split'
+              ? '忌冰奶一口闷！可 19:30 喝半盒 + 21:30 喝半盒（或 20 分钟小口温饮）；若拆餐 3 天后仍胀气，喝奶前吞 1 粒乳糖酶即可。'
+              : '色氨酸 + 甘氨酸镁放松神经、改善深睡眠；与中午补铁间隔超过 7 小时。',
             isDairy: true
           }
         ]
@@ -2094,6 +2153,8 @@
 
       document.getElementById('luteal-banner').style.display = lutealMode ? 'flex' : 'none';
       document.getElementById('sunday-weigh-banner').style.display = (!lutealMode && gfDay === 6) ? 'flex' : 'none';
+      document.getElementById('mode-split').classList.toggle('active', mealMode === 'split');
+      document.getElementById('mode-std').classList.toggle('active', mealMode === 'std');
       updateIronStrip();
 
       const plan = getTodayData();
@@ -2351,12 +2412,12 @@
       `;
 
       document.getElementById('plan-fixed-card').innerHTML = `
-        <div class="sec-title"><span>每日固定基石 & 避坑铁律</span></div>
+        <div class="sec-title"><span>每日固定基石 & 防胀气/补铁铁律</span></div>
         <div class="wd-grid">
-          <b>早餐</b><span>热纯牛奶 250ml + 亚麻籽粉 15g(1.5勺) + 生可可粉 5g(1条) + 水煮蛋 2个(约110g) + <b>全麦吐司 2片(95g) 或 即食纯燕麦 60g</b> + <b>维D3 1粒 & 复合维B 1片</b></span>
-          <b>午后</b><span>午餐严格不碰奶、蛋、燕麦；饭后立刻吞 <b>奥邦琥珀酸亚铁 1片(100mg) + 维C 1片(100mg)</b>（满 30 天停药）</span>
-          <b>睡前</b><span>睡前 30–60 分钟温纯牛奶 250ml + <b>Swanson 螯合甘氨酸镁 1粒(133mg)</b></span>
-          <b>铁律</b><span>严禁长跑与 HIIT；严禁额外补钙片；每天温水 2000ml + 步行 8000 步 + 调料包减半</span>
+          <b>早/上午</b><span><b>少量多餐防胀气（4蛋+悦鲜活不减）</b>：7:30 温热悦鲜活 125ml + 亚麻籽 5–7g + 可可粉 5g + 蛋 1个 + 吐司 1片(或燕麦30g) + <b>维D3 1粒 & 维B 1片</b>；9:30–10:00 喝完剩下 125ml + 第 2 个蛋 + 第 2 片吐司</span>
+          <b>午后</b><span><b>10:00–14:00 严禁奶/蛋/燕麦</b>；午餐一半天数可用白米饭换荞麦面防产气；饭后立刻吞 <b>奥邦琥珀酸亚铁 1片(100mg) + 维C 1片(100mg)</b>（满 30 天停药）</span>
+          <b>睡前</b><span>19:30–22:00 温热悦鲜活 250ml（分 2 次或小口慢喝，忌冰饮）+ <b>Swanson 螯合甘氨酸镁 1粒(133mg)</b></span>
+          <b>铁律</b><span>严禁长跑与 HIIT；严禁额外补钙片；每天温水 2000ml + 步行 8000 步 + 调料包减半；若拆餐 3 天仍胀气，喝悦鲜活前配 1 粒乳糖酶</span>
         </div>
       `;
 
@@ -2574,8 +2635,9 @@
 
     function exportBackup() {
       const payload = JSON.stringify({
-        v: 'gf-2',
+        v: 'gf-3',
         cycleWeek,
+        mealMode,
         bfastStaple,
         lutealMode,
         ironDays,
@@ -2599,6 +2661,7 @@
         const raw = document.getElementById('modal-text').value.trim();
         const data = JSON.parse(raw);
         if (typeof data.cycleWeek === 'number') { cycleWeek = data.cycleWeek; setStore('gf_v1_cycle_week', cycleWeek); }
+        if (data.mealMode) { mealMode = data.mealMode; setStore('gf_v1_meal_mode', mealMode); }
         if (data.bfastStaple) { bfastStaple = data.bfastStaple; setStore('gf_v1_bfast_staple', bfastStaple); }
         if (typeof data.lutealMode === 'boolean') { lutealMode = data.lutealMode; setStore('gf_v1_luteal_mode', lutealMode); }
         if (Array.isArray(data.ironDays)) { ironDays = data.ironDays; setStore('gf_v1_iron_days', ironDays); }
